@@ -3,36 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đuổi Hình Bắt Chữ - Chương 5: Đại Đoàn Kết Toàn Dân Tộc</title>
+  <title>Đuổi Hình Bắt Chữ - Chương 5: Đại Đoàn Kết</title>
   
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-
-  <!-- Lucide Icons CDN -->
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
-  
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --ink: #172d23;
-      --paper: #f8f3e6;
-      --red: #aa2423;
-      --gold: #dcae52;
-      --forest: #1b3d2f;
+      --primary: #a92322;
+      --secondary: #17392b;
+      --gold: #d7ad56;
     }
 
     * { box-sizing: border-box; }
     
     body {
       font-family: "Libre Franklin", sans-serif;
-      color: var(--ink);
       background-color: #f3efe2;
       margin: 0;
-      padding: 0;
+      overflow-x: hidden;
     }
 
     .font-serif-title { font-family: 'Playfair Display', serif; }
@@ -41,437 +33,430 @@
     .bg-pattern {
       background-color: #f7f2e4;
       background-image: 
-        radial-gradient(rgba(170, 36, 35, 0.08) 1.5px, transparent 1.5px),
-        radial-gradient(rgba(27, 61, 47, 0.05) 1.5px, transparent 1.5px);
+        radial-gradient(rgba(169, 35, 34, 0.08) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(23, 57, 43, 0.05) 1.5px, transparent 1.5px);
       background-size: 24px 24px;
       background-position: 0 0, 12px 12px;
     }
 
-    .quiz-card {
-      box-shadow: 0 20px 45px -10px rgba(27, 61, 47, 0.22), 0 0 1px 1px rgba(220, 174, 82, 0.3);
+    /* Start Screen */
+    #start-screen {
+      backdrop-filter: blur(8px);
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #start-screen.hidden-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
+    /* Quiz Panels - Compact */
     .question-panel {
       display: none;
       opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
     }
-
     .question-panel.active {
       display: block;
       opacity: 1;
       transform: translateY(0);
     }
 
+    /* Image cards: show the complete image, never crop top/bottom */
+    .image-area img { object-fit: contain !important; object-position: center; display: block; }
+
+    /* Answer and Hint toggles */
     .answer-area {
       max-height: 0;
       opacity: 0;
       overflow: hidden;
       transform: translateY(10px);
-      transition: max-height 0.5s cubic-bezier(0, 1, 0, 1), opacity 0.4s ease, transform 0.4s ease;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
-
     .answer-area.open {
-      max-height: 500px;
+      max-height: 300px;
       opacity: 1;
       transform: translateY(0);
-      margin-top: 1.25rem;
+      margin-top: 0.75rem;
     }
 
     .hint-box {
       display: none;
+      animation: fadeIn 0.4s ease forwards;
     }
-
     .hint-box.show {
       display: flex;
     }
 
-    .dot { transition: all 0.3s ease; }
-    .dot.active {
-      background-color: var(--red);
-      transform: scale(1.35);
-      box-shadow: 0 0 0 3px rgba(170, 36, 35, 0.25);
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes pulseAttention {
-      0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(170, 36, 35, 0.3); }
-      50% { transform: scale(1.05); box-shadow: 0 6px 20px rgba(170, 36, 35, 0.6); }
+    /* Words formatting to prevent overflow - Optimized */
+    .word-group {
+      display: inline-flex;
+      gap: 0.2rem;
+      margin-right: 0.8rem;
+      margin-bottom: 0.4rem;
+    }
+    .word-group:last-child { margin-right: 0; }
+    .letter-blank {
+      display: inline-block;
+      width: 1.2rem;
+      text-align: center;
+      border-bottom: 3px solid var(--secondary);
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: transparent;
+      padding-bottom: 2px;
+    }
+    .answer-revealed .letter-blank {
+      color: var(--primary);
+      border-bottom-color: transparent;
+      transform: scale(1.05);
+      transition: all 0.3s ease;
     }
 
-    .btn-attention { animation: pulseAttention 1.2s infinite ease-in-out; }
+    @keyframes pulse-attention {
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(169, 35, 34, 0.3); }
+      50% { transform: scale(1.05); box-shadow: 0 6px 20px rgba(169, 35, 34, 0.6); }
+    }
+    .btn-attention { animation: pulse-attention 1.2s infinite ease-in-out; }
+
+    /* Custom Scrollbar for Admin Panel */
+    .admin-scroll::-webkit-scrollbar { width: 6px; }
+    .admin-scroll::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+    .admin-scroll::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px; }
   </style>
 </head>
 
-<body class="min-h-screen bg-pattern flex flex-col justify-between text-[#172d23]">
+<body class="min-h-screen bg-pattern flex flex-col justify-between text-[#17392b]">
 
-  <!-- Header Navigation -->
-  <header class="w-full border-b-4 border-[#aa2423] bg-[#1b3d2f] text-white shadow-lg sticky top-0 z-30">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl bg-[#aa2423] text-[#fbe2a0] shadow-md border border-[#dcae52]/40">
-          <i data-lucide="users" class="h-6 w-6"></i>
+  <!-- Âm thanh nền -->
+  <audio id="bgm-player" loop></audio>
+
+  <div id="start-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#17392b]/95 text-center px-4">
+    <div class="max-w-2xl bg-[#f6f0df] p-8 md:p-10 rounded-3xl shadow-2xl border-4 border-[#d7ad56] transform transition-transform hover:scale-105 duration-500">
+      <div class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#a92322] text-[#fbe2a0] shadow-lg border-4 border-[#d7ad56] mb-4">
+        <i data-lucide="gamepad-2" class="h-8 w-8"></i>
+      </div>
+      <p class="text-xs font-bold uppercase tracking-[0.25em] text-[#a92322] mb-2">Trò Chơi Tương Tác</p>
+      <h1 class="font-serif-title text-4xl md:text-5xl font-black text-[#17392b] mb-3 leading-tight">
+        Đuổi Hình Bắt Chữ
+      </h1>
+      <h2 class="text-lg md:text-xl font-bold text-[#254b39] mb-8">
+        Chương 5: Đại Đoàn Kết Toàn Dân Tộc
+      </h2>
+      <button id="start-btn" class="inline-flex items-center gap-2 bg-[#a92322] hover:bg-[#8c1d1c] text-white text-lg font-black py-3 px-10 rounded-full shadow-[0_8px_20px_rgba(169,35,34,0.4)] transition-all hover:-translate-y-1">
+        <i data-lucide="play-circle" class="h-6 w-6"></i> BẮT ĐẦU CHƠI
+      </button>
+      <p class="mt-4 text-xs text-[#254b39]/70 font-semibold italic">Nhấn nút để khởi động trò chơi và hệ thống âm thanh</p>
+    </div>
+  </div>
+
+  <!-- Modal Cài Nhạc Nền & Âm Thanh -->
+  <div id="bgm-modal" class="fixed inset-0 z-[60] hidden bg-black/60 flex items-center justify-center backdrop-blur-sm px-4">
+    <div class="bg-white p-5 rounded-2xl w-full max-w-sm shadow-2xl border-2 border-[#d7ad56]">
+        <h3 class="font-serif-title text-xl font-black text-[#17392b] mb-4 flex items-center gap-2">
+            <i data-lucide="settings" class="h-5 w-5 text-[#a92322]"></i> Cài đặt Âm Thanh
+        </h3>
+        
+        <div class="mb-4 bg-gray-50 p-3 rounded-xl border border-gray-200">
+            <label class="block text-sm font-black text-[#17392b] mb-2">Nhạc nền (Tải file .mp3 từ máy)</label>
+            <input type="file" id="bgm-file" accept="audio/*" class="w-full text-xs">
+        </div>
+        
+        <div class="mb-5 flex items-center justify-between bg-gray-50 p-3 rounded-xl border border-gray-200">
+            <label class="text-sm font-black text-[#17392b]">Hiệu ứng âm thanh</label>
+            <button id="modal-sound-toggle" class="px-3 py-1.5 bg-[#17392b] text-white text-sm font-bold rounded-lg flex items-center gap-1.5 transition-colors">
+                <span id="sound-icon-wrapper"><i data-lucide="volume-2" class="h-4 w-4"></i></span>
+                <span id="modal-sound-text">Đang Bật</span>
+            </button>
+        </div>
+
+        <div class="flex justify-end gap-2">
+            <button id="close-bgm" class="px-4 py-2 border-2 border-gray-300 font-bold text-sm rounded-xl text-gray-700 hover:bg-gray-100 transition">Đóng</button>
+            <button id="save-bgm" class="px-4 py-2 bg-[#a92322] font-bold text-sm text-white rounded-xl hover:bg-[#8c1d1c] transition">Lưu & Phát Nhạc</button>
+        </div>
+    </div>
+  </div>
+
+  <!-- Modal Quản Lý Dữ Liệu (CMS) -->
+  <div id="admin-modal" class="fixed inset-0 z-[70] hidden bg-black/70 flex items-center justify-center backdrop-blur-md px-4 py-6">
+    <div class="bg-white rounded-2xl w-full max-w-5xl h-[90vh] flex flex-col shadow-2xl border-2 border-[#d7ad56] overflow-hidden">
+        
+        <!-- Modal Header -->
+        <div class="bg-[#17392b] text-white p-4 flex justify-between items-center border-b-4 border-[#a92322]">
+            <h3 class="font-serif-title text-xl font-black flex items-center gap-2">
+                <i data-lucide="database" class="h-5 w-5 text-[#fbe2a0]"></i> Quản Lý Nội Dung Game
+            </h3>
+            <button id="close-admin" class="hover:bg-white/20 p-1.5 rounded-lg transition"><i data-lucide="x" class="h-5 w-5"></i></button>
+        </div>
+
+        <!-- Modal Body (2 columns) -->
+        <div class="flex-1 flex overflow-hidden">
+            <!-- Col 1: List of Questions -->
+            <div class="w-1/3 bg-gray-50 border-r border-gray-200 flex flex-col">
+                <div class="p-3 border-b border-gray-200">
+                    <button id="admin-add-new" class="w-full bg-[#17392b] hover:bg-[#254b39] text-white text-sm font-bold py-2 rounded-lg flex items-center justify-center gap-2 transition">
+                        <i data-lucide="plus-circle" class="h-4 w-4"></i> Thêm câu hỏi mới
+                    </button>
+                </div>
+                <div id="admin-q-list" class="flex-1 overflow-y-auto admin-scroll p-2 space-y-2">
+                    <!-- JS generated list -->
+                </div>
+            </div>
+
+            <!-- Col 2: Editor Form -->
+            <div class="w-2/3 p-5 overflow-y-auto admin-scroll bg-white">
+                <div id="admin-form-area" class="hidden">
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="text-lg font-black text-[#a92322]">Chỉnh sửa câu hỏi</h4>
+                        <button id="admin-delete-btn" class="text-red-500 hover:bg-red-50 text-sm font-bold py-1.5 px-3 rounded-lg border border-red-200 flex items-center gap-1 transition">
+                            <i data-lucide="trash-2" class="h-4 w-4"></i> Xóa Câu
+                        </button>
+                    </div>
+
+                    <input type="hidden" id="edit-id">
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Nội dung câu hỏi (Title)</label>
+                            <input type="text" id="edit-title" class="w-full border-2 border-gray-300 p-2 text-sm rounded-lg focus:border-[#17392b] outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Đáp án (Hệ thống tự động tạo dấu gạch dưới `_`)</label>
+                            <input type="text" id="edit-answer" placeholder="Vd: ĐẠI ĐOÀN KẾT" class="w-full border-2 border-gray-300 p-2 text-sm font-black text-[#a92322] rounded-lg focus:border-[#17392b] outline-none uppercase">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Gợi ý (Bao gồm dữ kiện & Chữ cái đầu)</label>
+                            <textarea id="edit-hint" rows="2" class="w-full border-2 border-gray-300 p-2 text-sm rounded-lg focus:border-[#17392b] outline-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Lời giải thích (Sau khi có đáp án)</label>
+                            <textarea id="edit-explanation" rows="2" class="w-full border-2 border-gray-300 p-2 text-sm rounded-lg focus:border-[#17392b] outline-none"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Link Ảnh 1 (URL)</label>
+                                <input type="text" id="edit-img1" class="w-full border-2 border-gray-300 p-2 text-xs rounded-lg focus:border-[#17392b] outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Link Ảnh 2 (URL)</label>
+                                <input type="text" id="edit-img2" class="w-full border-2 border-gray-300 p-2 text-xs rounded-lg focus:border-[#17392b] outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-end gap-3">
+                        <button id="admin-save-btn" class="bg-[#a92322] hover:bg-[#8c1d1c] text-white font-bold py-2.5 px-6 rounded-xl shadow-md transition">Lưu Thay Đổi</button>
+                    </div>
+                </div>
+                
+                <div id="admin-empty-state" class="h-full flex flex-col items-center justify-center text-gray-400">
+                    <i data-lucide="mouse-pointer-click" class="h-10 w-10 mb-2 opacity-50"></i>
+                    <p class="text-sm font-semibold">Chọn một câu hỏi bên trái để chỉnh sửa</p>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <header class="w-full border-b-4 border-[#a92322] bg-[#17392b] text-white shadow-md sticky top-0 z-30">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-1.5">
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex h-7 w-7 items-center justify-center rounded-lg bg-[#a92322] text-[#fbe2a0] shadow-sm border border-[#d7ad56]/40">
+          <i data-lucide="users" class="h-4 w-4"></i>
         </div>
         <div>
-          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#dcae52]">Chương 5 • Tư Tưởng Hồ Chí Minh</p>
-          <h1 class="font-serif-title text-xl sm:text-2xl font-bold tracking-tight text-white">
-            Đại Đoàn Kết Toàn Dân Tộc
-          </h1>
+          <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#d7ad56] m-0">Chương 5</p>
+          <h1 class="font-serif-title text-base sm:text-lg font-bold tracking-tight text-white m-0">Đại Đoàn Kết Toàn Dân Tộc</h1>
         </div>
       </div>
-
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button id="edit-img-modal-btn" type="button" class="flex items-center gap-1.5 rounded-lg border border-[#dcae52]/50 bg-white/10 px-3 py-1.5 text-xs font-bold text-[#fbe2a0] transition hover:bg-white/20">
-          <i data-lucide="image" class="h-4 w-4 text-[#dcae52]"></i>
-          <span class="hidden sm:inline">Sửa Ảnh</span>
+      <div class="flex items-center gap-2">
+        <button id="admin-btn" type="button" class="flex h-7 px-2.5 gap-1.5 items-center rounded-md border border-gray-400/30 bg-white/10 text-white transition hover:bg-white/20 text-[11px] font-bold" title="Chỉnh sửa nội dung">
+          <i data-lucide="settings" class="h-3 w-3"></i> <span class="hidden sm:inline">Quản Lý</span>
         </button>
-
-        <button id="scoreboard-toggle" type="button" class="flex items-center gap-1.5 rounded-lg border border-[#dcae52]/50 bg-white/10 px-3 py-1.5 text-xs font-bold text-[#fbe2a0] transition hover:bg-white/20">
-          <i data-lucide="trophy" class="h-4 w-4 text-[#dcae52]"></i>
-          <span class="hidden sm:inline">Bảng Điểm</span>
+        <button id="music-btn" type="button" class="flex h-7 px-2.5 gap-1.5 items-center rounded-md border border-[#d7ad56]/50 bg-white/10 text-[#fbe2a0] transition hover:bg-white/20 text-[11px] font-bold">
+          <i data-lucide="music" class="h-3 w-3"></i> <span class="hidden sm:inline">Nhạc & Âm Thanh</span>
         </button>
-
-        <button id="sound-toggle" type="button" class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#dcae52]/50 bg-white/10 text-[#fbe2a0] transition hover:bg-white/20">
-          <i data-lucide="volume-2" id="sound-icon" class="h-4 w-4"></i>
-        </button>
-
-        <div class="flex items-center gap-1.5 rounded-full border border-[#dcae52]/80 bg-[#172d23] px-3.5 py-1.5 text-xs font-bold text-[#fbe2a0]">
+        <div class="flex items-center gap-1.5 rounded-full border border-[#d7ad56]/80 bg-[#172d23] px-2.5 py-0.5 text-[11px] font-bold text-[#fbe2a0]">
           <span class="text-white/70">CÂU</span>
-          <span id="progress-number" class="text-sm font-black text-[#dcae52]">1 / 10</span>
+          <span id="progress-number" class="text-sm font-black text-[#d7ad56]">1 / 10</span>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Score Board Modal -->
-  <div id="score-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 opacity-0 pointer-events-none transition-opacity duration-300">
-    <div class="w-full max-w-md rounded-2xl border-2 border-[#dcae52] bg-[#f8f3e6] p-6 shadow-2xl transition-transform duration-300 scale-95" id="score-modal-content">
-      <div class="flex items-center justify-between border-b border-[#dcae52]/40 pb-3">
-        <h3 class="font-serif-title text-xl font-bold text-[#1b3d2f] flex items-center gap-2">
-          <i data-lucide="trophy" class="h-5 w-5 text-[#aa2423]"></i> Điểm Số Các Đội
-        </h3>
-        <button id="close-score-modal" type="button" class="rounded-lg p-1 text-[#1b3d2f] hover:bg-black/10">
-          <i data-lucide="x" class="h-5 w-5"></i>
-        </button>
-      </div>
-      <div id="teams-list" class="my-4 space-y-3"></div>
-      <div class="flex justify-between items-center border-t border-[#dcae52]/40 pt-3">
-        <button id="reset-scores" type="button" class="text-xs font-bold text-[#aa2423] hover:underline flex items-center gap-1">
-          <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i> Đặt lại điểm
-        </button>
-        <button id="add-team-btn" type="button" class="rounded-lg bg-[#1b3d2f] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#2c5946]">
-          + Thêm Đội
-        </button>
-      </div>
-    </div>
-  </div>
+  <main id="game-main" class="mx-auto w-full max-w-4xl px-3 py-2 flex-1 flex flex-col justify-center blur-sm pointer-events-none transition-all duration-500">
+    <section class="overflow-hidden rounded-3xl border-2 border-[#d7ad56]/80 bg-[#fffdf8] shadow-xl relative">
+      <div class="h-2 bg-gradient-to-r from-[#17392b] via-[#a92322] to-[#d7ad56]"></div>
 
-  <!-- Image Customization Modal -->
-  <div id="img-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 opacity-0 pointer-events-none transition-opacity duration-300">
-    <div class="w-full max-w-lg rounded-2xl border-2 border-[#dcae52] bg-[#f8f3e6] p-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-[#dcae52]/40 pb-3">
-        <h3 class="font-serif-title text-xl font-bold text-[#1b3d2f] flex items-center gap-2">
-          <i data-lucide="image" class="h-5 w-5 text-[#aa2423]"></i> Chỉnh Sửa Link Hình Ảnh (Câu <span id="img-modal-qnum">1</span>)
-        </h3>
-        <button id="close-img-modal" type="button" class="rounded-lg p-1 text-[#1b3d2f] hover:bg-black/10">
-          <i data-lucide="x" class="h-5 w-5"></i>
-        </button>
-      </div>
-      <div class="my-4 space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-[#1b3d2f] mb-1">Link Ảnh 1 (Hình trái / Biểu tượng 1):</label>
-          <input type="url" id="img-input-1" placeholder="https://..." class="w-full rounded-xl border border-[#dcae52] p-2.5 text-xs font-mono bg-white focus:outline-none focus:ring-2 focus:ring-[#aa2423]">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-[#1b3d2f] mb-1">Link Ảnh 2 (Hình phải / Biểu tượng 2):</label>
-          <input type="url" id="img-input-2" placeholder="https://..." class="w-full rounded-xl border border-[#dcae52] p-2.5 text-xs font-mono bg-white focus:outline-none focus:ring-2 focus:ring-[#aa2423]">
-        </div>
-      </div>
-      <div class="flex justify-end gap-2 border-t border-[#dcae52]/40 pt-3">
-        <button id="reset-img-btn" type="button" class="rounded-lg border border-[#aa2423] px-3 py-1.5 text-xs font-bold text-[#aa2423] hover:bg-red-50">
-          Khôi Phục Mặc Định
-        </button>
-        <button id="save-img-btn" type="button" class="rounded-lg bg-[#1b3d2f] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#2c5946]">
-          Lưu Hình Ảnh
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Main Game Container -->
-  <main class="mx-auto w-full max-w-5xl px-3 py-4 sm:px-6 sm:py-6 flex-1 flex flex-col justify-center">
-    
-    <section class="quiz-card overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#dcae52]/80 bg-[#fffdf8] relative">
-      <div class="h-2.5 bg-gradient-to-r from-[#1b3d2f] via-[#aa2423] to-[#dcae52]"></div>
-
+      <!-- Dynamic Questions will be injected here -->
       <div id="questions-container"></div>
 
       <!-- Control Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#dcae52]/40 bg-[#f7f0de] p-3 sm:px-6 sm:py-4">
-        
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#d7ad56]/40 bg-[#f7f0de] p-3 sm:px-6">
         <div class="flex items-center gap-2">
-        <button id="prev-button" type="button" class="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#1b3d2f] bg-[#fffbf0] px-3.5 py-2 text-xs sm:text-sm font-bold text-[#1b3d2f] shadow-sm transition hover:bg-[#1b3d2f] hover:text-white">
-          <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span class="hidden sm:inline">Câu Trước</span>
-        </button>
+          <button id="prev-button" type="button" class="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#17392b] bg-white px-3 py-2 text-sm font-bold text-[#17392b] transition hover:bg-[#17392b] hover:text-white shadow-sm">
+            <i data-lucide="arrow-left" class="h-4 w-4"></i>
+            <span class="hidden sm:inline">Câu Trước</span>
+          </button>
+          <button id="hint-button" type="button" class="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#d7ad56] bg-white px-4 py-2 text-sm font-bold text-[#a92322] transition hover:bg-[#fff9e6] shadow-sm">
+            <i data-lucide="lightbulb" class="h-4 w-4"></i>
+            <span id="hint-btn-text">Gợi Ý</span>
+          </button>
+        </div>
 
-        <button id="hint-button" type="button" class="inline-flex items-center gap-2 rounded-xl border-2 border-[#1b3d2f] bg-[#fffbf0] px-3.5 py-2 text-xs sm:text-sm font-bold text-[#1b3d2f] shadow-sm transition hover:bg-[#1b3d2f] hover:text-white">
-          <i data-lucide="lightbulb" class="h-4 w-4 text-[#dcae52]"></i>
-          <span id="hint-btn-text">Gợi Ý</span>
-        </button>
+        <div class="flex items-center gap-2">
+          <button id="answer-button" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-[#a92322] px-4 py-2 text-sm font-bold text-white shadow-md transition hover:bg-[#8c1d1c]">
+            <i data-lucide="check-circle-2" class="h-4 w-4"></i>
+            <span id="ans-btn-text">Đáp Án</span>
+          </button>
+          <button id="next-button" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-[#17392b] px-3 py-2 text-sm font-bold text-white shadow-md transition hover:bg-[#254b39]">
+            <span id="next-label" class="hidden sm:inline">Câu Tiếp</span>
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </button>
+        </div>
       </div>
+    </section>
+  </main>
 
-      <div class="flex items-center gap-1.5 sm:gap-2" id="dots-container"></div>
+  <script>
+    // 1. DỮ LIỆU GỐC & QUẢN LÝ LOCAL STORAGE
+    const rawQuestions = [
+      {
+        id: 1,
+        title: "Chiến lược mang tính sống còn, quyết định thành công của cách mạng",
+        answer: "ĐẠI ĐOÀN KẾT",
+        hint: "Là chiến lược bao trùm được nhắc đến trong câu: '... thành công, đại thành công'. Chữ cái đầu: Đ",
+        explanation: "<strong>Đại đoàn kết toàn dân tộc</strong> là chiến lược lâu dài, nhất quán của cách mạng Việt Nam. Bác khẳng định đây là nhân tố quyết định thành bại.",
+        img1: "https://tse2.mm.bing.net/th/id/OIP.kNkffXsTI06H7YLEQV92mAAAAA?r=0&w=400&h=400&rs=1&pid=ImgDetMain&o=7&rm=3",
+        img2: "https://anh.24h.com.vn/upload/2-2014/images/2014-05-08/1399527027-huong-ve-bien-dong-7.jpg"
+      },
+      {
+        id: 2,
+        title: "Vế cuối trong câu nói nổi tiếng của Chủ tịch Hồ Chí Minh về đoàn kết",
+        answer: "ĐẠI THÀNH CÔNG",
+        hint: "Luận điểm chân lý: 'Đoàn kết, đoàn kết, đại đoàn kết...' Vế sau là gì? Chữ cái đầu: Đ",
+        explanation: "Luận điểm chân lý: <em>\"Đoàn kết, đoàn kết, đại đoàn kết. Thành công, thành công, đại thành công!\"</em>",
+        img1: "https://tse2.mm.bing.net/th/id/OIP.kNkffXsTI06H7YLEQV92mAAAAA?r=0&w=400&h=400&rs=1&pid=ImgDetMain&o=7&rm=3",
+        img2: "https://tse4.mm.bing.net/th/id/OIP.f6l0Ijhk0-3Lyosom0TuiwHaEw?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+      },
+      {
+        id: 3,
+        title: "Một trong 8 chữ mục đích của Đảng Lao động Việt Nam (1951)",
+        answer: "PHỤNG SỰ TỔ QUỐC",
+        hint: "Cụm từ thể hiện sự cống hiến, hy sinh vì đất nước. Chữ cái đầu: P",
+        explanation: "Ngày 3/3/1951, Bác Tuyên bố: Mục đích của Đảng gồm 8 chữ là: <strong>ĐOÀN KẾT TOÀN DÂN, PHỤNG SỰ TỔ QUỐC</strong>.",
+        img1: "https://img.lsvn.vn/resize/th/upload/2024/11/09/untitled-17100192.png",
+        img2: "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Vietnam.svg"
+      },
+      {
+        id: 4,
+        title: "Cội nguồn chung để Bác khuyên ta phải khoan hồng đại độ với đồng bào",
+        answer: "CON LẠC CHÁU HỒNG",
+        hint: "Gắn liền với truyền thuyết nòi giống của dân tộc Việt Nam. Chữ cái đầu: C",
+        explanation: "Bác căn dặn: <em>\"Ta phải nhận rằng đã là con Lạc cháu Hồng thì ai cũng có ít hay nhiều lòng ái quốc...\"</em>",
+        img1: "https://toplist.vn/images/800px/con-rong-chau-tien-919436.jpg",
+        img2: "https://vanvn.vn/wp-content/uploads/2026/06/chim-lac-vanvn.jpg"
+      },
+      {
+        id: 5,
+        title: "Lực lượng làm nền tảng, 'nền gốc' của khối đại đoàn kết",
+        answer: "LIÊN MINH CÔNG NÔNG",
+        hint: "Sự kết hợp giữa 2 giai cấp nòng cốt nhất trong xã hội. Chữ cái đầu: L",
+        explanation: "Công nhân và nông dân là lực lượng đông đảo nhất, tạo thành khối <strong>liên minh công nông</strong> làm nền tảng vững chắc.",
+        img1: "https://cafefcdn.com/zoom/700_438/203337114487263232/2022/12/12/photo1670836284297-1670836285080122319043.jpg",
+        img2: "https://api.sovaba.travel/uploads/nhung_cau_ho_xuat_phat_tu_doi_song_binh_di_b3536beada.png"
+      },
+      {
+        id: 6,
+        title: "Khối đại đoàn kết toàn dân tộc được tập hợp thành tổ chức nào?",
+        answer: "MẶT TRẬN DÂN TỘC THỐNG NHẤT",
+        hint: "Nơi quy tụ các tổ chức và cá nhân yêu nước trong và ngoài nước. Chữ cái đầu: M",
+        explanation: "<strong>Mặt trận dân tộc thống nhất</strong> là hình thức tổ chức của khối đại đoàn kết toàn dân tộc, nơi quy tụ các tổ chức và cá nhân yêu nước, cùng hướng tới mục tiêu chung của dân tộc.",
+        img1: "https://alltop.vn/backend/media/images/posts/1919/Bai%20tho%20hay%20ve%20Ngay%20thanh%20lap%20Mat%20tran%20To%20quoc%20Viet%20Nam%2010/9-229248.jpg",
+        img2: "https://anh.24h.com.vn/upload/2-2014/images/2014-05-08/1399527027-huong-ve-bien-dong-7.jpg"
+      },
+      {
+        id: 7,
+        title: "Nguyên tắc hoạt động của Mặt trận dân tộc thống nhất",
+        answer: "HIỆP THƯƠNG DÂN CHỦ",
+        hint: "Các thành viên cùng bàn bạc công khai để đi đến nhất trí. Chữ cái đầu: H",
+        explanation: "Mặt trận hoạt động theo nguyên tắc <strong>hiệp thương dân chủ</strong>: mọi vấn đề được đưa ra bàn bạc công khai để đi đến nhất trí, không áp đặt.",
+        img1: "https://png.pngtree.com/png-clipart/20250104/original/pngtree-team-conference-table-png-image_19523994.png",
+        img2: "https://img.lsvn.vn/resize/th/upload/2025/10/17/z25077215364754016d86ba7cea1dd4f08fe5849be5206-14320754.jpg"
+      },
+      {
+        id: 8,
+        title: "Phương châm lấy cái chung để hạn chế cái riêng",
+        answer: "CẦU ĐỒNG TỒN DỊ",
+        hint: "Tìm điểm tương đồng, đồng thời giữ lại những điểm khác biệt. Chữ cái đầu: C",
+        explanation: "Hồ Chí Minh nêu phương châm <strong>cầu đồng tồn dị</strong>, tức là lấy cái chung để hạn chế cái riêng, trên cơ sở đó tạo sự đoàn kết gắn bó lâu dài.",
+        img1: "https://assets.zyrosite.com/cdn-cgi/image/format%3Dauto%2Cw%3D1920%2Cfit%3Dcrop/mjEvjgj1znhX9pzX/team-business-people-stacking-hands-YBgrVvrjyLuk9vJl.jpg",
+        img2: "https://static.wixstatic.com/media/558b44_9de20390b98748be88debc21a98dc451~mv2.jpg/v1/fill/w_780%2Ch_439%2Cal_c%2Clg_1%2Cq_80/558b44_9de20390b98748be88debc21a98dc451~mv2.jpg"
+      },
+      {
+        id: 9,
+        title: "Phương thức vận động quần chúng để xây dựng đại đoàn kết",
+        answer: "DÂN VẬN",
+        hint: "Tuyên truyền, giáo dục, hướng dẫn và vận động quần chúng. Chữ cái đầu: D",
+        explanation: "<strong>Dân vận</strong> là công tác vận động quần chúng. Cần tuyên truyền, giáo dục, hướng dẫn và giúp nhân dân hiểu rõ quyền lợi, trách nhiệm, nghĩa vụ để tích cực, tự giác tham gia cách mạng.",
+        img1: "https://congan.nghean.gov.vn/dataimages/202404/original/images1943955_CC__1_.jpg",
+        img2: "https://static.mattran.org.vn/zoom/540/uploaded/buidoanhung/2025_05_20/20_5_dienbien2025-05-20_ofni.jpg"
+      },
+      {
+        id: 10,
+        title: "Để tập hợp quần chúng theo từng đối tượng, cần thành lập gì?",
+        answer: "ĐOÀN THỂ",
+        hint: "Ví dụ: Công đoàn, Hội Nông dân, Đoàn Thanh niên, Hội Phụ nữ... Chữ cái đầu: Đ",
+        explanation: "Theo Hồ Chí Minh, cần thành lập các <strong>đoàn thể, tổ chức quần chúng</strong> phù hợp với từng đối tượng để tập hợp, giáo dục, rèn luyện và phát huy vai trò của quần chúng.",
+        img1: "https://phunuvietnam.mediacdn.vn/179072216278405120/2025/11/21/img6432-2-17637267627691653559581.jpg",
+        img2: "https://hochiminh.dms.gov.vn/documents/26340/71218699/tchc-1.jpg/4515aa13-727d-4246-87be-06f562394063"
+      }
+    ];
 
-      <div class="flex items-center gap-2">
-        <button id="answer-button" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-[#aa2423] px-3.5 py-2 text-xs sm:text-sm font-bold text-white shadow-md transition hover:bg-[#7d1716]">
-          <i data-lucide="eye" class="h-4 w-4"></i>
-          <span id="answer-btn-text">Đáp Án</span>
-        </button>
+    let gameData = JSON.parse(localStorage.getItem('hcm202_game_data_v3')) || rawQuestions;
 
-        <button id="next-button" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1b3d2f] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-md transition hover:bg-[#2c5946]">
-          <span id="next-label" class="hidden sm:inline">Câu Tiếp</span>
-          <i data-lucide="arrow-right" class="h-4 w-4"></i>
-        </button>
-      </div>
-    </div>
-  </section>
-</main>
-
-<script>
-  // Chapter 5 Question Data
-  const rawQuestions = [
-    {
-      id: 0,
-      numberTag: "Câu 01 • Chiến Lược Lâu Dài",
-      title: "Vấn đề mang tính sống còn, quyết định thắng lợi cách mạng",
-      answer: "ĐẠI ĐOÀN KẾT",
-      img1: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=400&q=80",
-      img2: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=400&q=80",
-      hint: "Bắt đầu bằng chữ Đ • Là chiến lược xuyên suốt được nêu ở Mục I.1.a của bài học.",
-      explanation: "<strong>Bài học:</strong> Đại đoàn kết toàn dân tộc là chiến lược lâu dài, nhất quán của cách mạng Việt Nam. Bác khẳng định: <em>\"Đoàn kết là sức mạnh của chúng ta\", \"Đoàn kết là then chốt của thành công\"</em>."
-    },
-    {
-      id: 1,
-      numberTag: "Câu 02 • Khẩu Hiệu Lịch Sử",
-      title: "Vế cuối trong câu nói nổi tiếng bất hủ của Chủ tịch Hồ Chí Minh",
-      answer: "ĐẠI THÀNH CÔNG",
-      img1: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=400&q=80",
-      img2: "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?auto=format&fit=crop&w=400&q=80",
-      hint: "Bắt đầu bằng chữ Đ • Nằm trong câu: \"Đoàn kết, đoàn kết, đại đoàn kết / Thành công, thành công, ...\".",
-      explanation: "<strong>Bài học:</strong> Luận điểm chân lý: <em>\"Đoàn kết, đoàn kết, đại đoàn kết. Thành công, thành công, đại thành công!\"</em> đúc kết sức mạnh vô địch của khối đại đoàn kết."
-    },
-    {
-      id: 2,
-      numberTag: "Câu 03 • Mục Đích Của Đảng",
-      title: "Nằm trong 8 chữ mục đích của Đảng Lao động Việt Nam (3/3/1951)",
-      answer: "PHỤNG SỰ TỔ QUỐC",
-      img1: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=400&q=80",
-      img2: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80",
-      hint: "Bắt đầu bằng chữ P • Điền vào vế sau: \"Đoàn kết toàn dân, ...\"",
-      explanation: "<strong>Bài học:</strong> Ngày 3/3/1951, Bác Tuyên bố: <em>\"Mục đích của Đảng Lao động Việt Nam có thể gồm trong 8 chữ là: ĐOÀN KẾT TOÀN DÂN, PHỤNG SỰ TỔ QUỐC\"</em>."
-    },
-    {
-      id: 3,
-      numberTag: "Câu 04 • Nguồn Gốc Dân Tộc",
-      title: "Cơ sở để Bác Hồ khuyên ta phải \"khoan hồng đại độ\" với đồng bào",
-      answer: "CON LẠC CHÁU HỒNG",
-      img1: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=400&q=80",
-      img2: "https://images.unsplash.com/photo-1533158307587-828f0a76ef46?auto=format&fit=crop&w=400&q=80",
-      hint: "Bắt đầu bằng chữ C • Tên gọi tự hào chỉ chung cội nguồn người Việt Nam.",
-      explanation: "<strong>Bài học:</strong> Bác căn dặn: <em>\"Năm ngón tay có ngón vắn ngón dài... Ta phải nhận rằng đã là con Lạc cháu Hồng thì ai cũng có ít hay nhiều lòng ái quốc\"</em>."
-    },
-    {
-      id: 4,
-      numberTag: "Câu 05 • Nền Tảng Đoàn Kết",
-      title: "Lực lượng làm \"cái nền của nhà, gốc của cây\" trong đại đoàn kết",
-      answer: "LIÊN MINH CÔNG NÔNG",
-      img1: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
-      img2: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=400&q=80",
-      hint: "Bắt đầu bằng chữ L • Khối liên minh giai cấp làm nền gốc cho Mặt trận.",
-      explanation: "<strong>Bài học:</strong> Hồ Chí Minh chỉ rõ: Công nhân và nông dân là đại đa số nhân dân, là lực lượng trực tiếp sản xuất nên là nền gốc của đại đoàn kết dân tộc."
-    },
-    {
-      id: 5,
-      numberTag: "Câu 06 • Hình Thức Tổ Chức",
-      title: "Tổ chức tập hợp lực lượng yêu nước (Việt Minh, Liên Việt, Tổ Quốc...)",
-      answer: "MẶT TRẬN DÂN TỘC THỐNG NHẤT",
-      img1: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=400&q=80",
-      img2: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=400&q=80",
-      hint: "Bắt đầu bằng chữ M • Nơi quy tụ mọi đoàn thể, cá nhân yêu nước của dân tộc Việt Nam.",
-      explanation: "<strong>Bài học:</strong> Khối đại đoàn kết chỉ trở thành lực lượng to lớn khi được tổ chức thành Mặt trận dân tộc thống nhất dưới sự lãnh đạo của Đảng."
-    },
-    {
-      id: 6,
-      numberTag: "Câu 07 • Nguyên Tắc Hoạt Động",
-      title: "Nguyên tắc làm việc của Mặt trận: Bàn bạc công khai, không áp đặt",
-      answer: "HIỆP THƯƠNG DÂN CHỦ",
-      img1: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=400&q=80",
-      img2: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80",
-      hint: "Bắt đầu bằng chữ H • Nguyên tắc đảm bảo tất cả các thành viên Mặt trận đều được tôn trọng.",
-      explanation: "<strong>Bài học:</strong> Mọi vấn đề của Mặt trận phải được đem ra bàn bạc công khai để đi đến nhất trí, loại trừ áp đặt hoặc dân chủ hình thức."
-    },
-    {
-      id: 7,
-      numberTag: "Câu 08 • Phương Châm Ứng Xử",
-      title: "Phương châm Bác Hồ dạy: Lấy cái chung để hạn chế cái khác biệt",
-      answer: "CẦU ĐỒNG TỒN DỊ",
-      img1: "https://images.unsplash.com/photo-1477959858617-67f30ac4ce78?auto=format&fit=crop&w=400&q=80",
-      img2: "https://images.unsplash.com/photo-1621416894569-0f39ed31d247?auto=format&fit=crop&w=400&q=80",
-      hint: "Bắt đầu bằng chữ C • Tựu chung là tìm điểm tương đồng, bảo tồn điểm khác biệt chính đáng.",
-      explanation: "<strong>Bài học:</strong> Trong Mặt trận, Bác nhấn mạnh phương châm <em>\"Cầu đồng tồn dị\"</em> (tìm điểm tương đồng, giữ lại điểm khác biệt nhỏ) vì mục tiêu lớn vì nước, vì dân."
-    },
-    {
-      id: 8,
-      numberTag: "Câu 09 • Phương Thức Xây Dựng",
-      title: "Công tác vận động, giáo dục, giải thích cho nhân dân hiểu quyền lợi",
-      answer: "DÂN VẬN",
-      img1: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=400&q=80",
-      img2: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=400&q=80",
-      hint: "Bắt đầu bằng chữ D • Bác dạy \"Chịu khó tìm đủ cách giải thích cho dân hiểu\".",
-      explanation: "<strong>Bài học:</strong> Làm tốt công tác Dân vận là phương thức hàng đầu để thu hút, thức tỉnh và quy tụ nhân dân vào khối đại đoàn kết toàn dân tộc."
-    },
-    {
-      id: 9,
-      numberTag: "Câu 10 • Kết Hợp Sức Mạnh",
-      title: "Thành tố thứ hai kết hợp cùng sức mạnh dân tộc để tạo nên thắng lợi",
-      answer: "SỨC MẠNH THỜI ĐẠI",
-      img1: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=400&q=80",
-      img2: "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=400&q=80",
-      hint: "Bắt đầu bằng chữ S • Gắn liền với tinh thần đoàn kết quốc tế của Tư tưởng Hồ Chí Minh.",
-      explanation: "<strong>Bài học:</strong> Tư tưởng Hồ Chí Minh khẳng định việc kết hợp sức mạnh dân tộc với sức mạnh thời đại (đoàn kết quốc tế) là bài học thành công của cách mạng Việt Nam."
+    // Helper: Tạo chuỗi ký tự ẩn _
+    function generateBlanksHTML(answer) {
+      const words = answer.trim().split(/\s+/);
+      let html = '<div class="flex flex-wrap justify-center items-center w-full">';
+      words.forEach((word) => {
+        html += `<div class="word-group">`;
+        for (let i = 0; i < word.length; i++) {
+          const char = word[i];
+          if (char === '-' || char === '–') {
+            html += `<span class="letter-blank border-none w-auto mx-0.5 text-[#17392b] opacity-50">-</span>`;
+          } else {
+            html += `<span class="letter-blank" data-char="${char}">_</span>`;
+          }
+        }
+        html += `</div>`;
+      });
+      html += '</div>';
+      return html;
     }
-  ];
 
-  // Helper to format answers into blank placeholders: "_ _ _   _ _ _ _"
-  function formatAnswerToBlanks(answerStr) {
-    const words = answerStr.trim().split(/\s+/);
-    return words.map(word => {
-      return word.split('').map(char => {
-        if (char === '-' || char === '–') return '-';
-        return '_';
-      }).join('');
-    }).join('&nbsp;&nbsp;');
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    lucide.createIcons();
-
-    // Load saved custom images if available
-    let customImages = JSON.parse(localStorage.getItem('custom_game_images') || '{}');
-
-    const container = document.getElementById('questions-container');
-    const dotsContainer = document.getElementById('dots-container');
-
-    // Render Questions Panels
-    rawQuestions.forEach((q, index) => {
-      const activeClass = index === 0 ? 'active' : '';
-      const blanksHtml = formatAnswerToBlanks(q.answer);
-      
-      const img1Url = customImages[`q_${index}_1`] || q.img1;
-      const img2Url = customImages[`q_${index}_2`] || q.img2;
-
-      const panel = document.createElement('article');
-      panel.className = `question-panel ${activeClass} p-4 sm:p-7`;
-      panel.dataset.question = index;
-      panel.innerHTML = `
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#f0e6ce] pb-3">
-          <div>
-            <span class="inline-block rounded-full bg-[#f1ebd7] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#aa2423] border border-[#dcae52]/30">
-              ${q.numberTag}
-            </span>
-            <h2 class="font-serif-title mt-1 text-xl sm:text-2xl font-bold text-[#1b3d2f]">
-              ${q.title}
-            </h2>
-          </div>
-          <div class="timer-box flex items-center gap-2 rounded-2xl bg-[#1b3d2f] px-3.5 py-1.5 text-white shadow-md">
-            <i data-lucide="timer" class="h-5 w-5 text-[#fbe2a0] animate-pulse"></i>
-            <span class="timer-display font-mono-code text-2xl font-extrabold text-[#fbe2a0]">20</span>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-center gap-4 sm:gap-6 my-4 py-3 px-2 bg-[#f8f3e6] rounded-2xl border border-[#dcae52]/40 flex-wrap sm:flex-nowrap">
-          <div class="text-center w-full sm:w-1/2">
-            <img src="${img1Url}" id="img-elem-${index}-1" alt="Hình 1" class="h-40 sm:h-48 w-full object-cover rounded-xl shadow border border-[#dcae52]/50">
-          </div>
-          <span class="text-3xl text-[#dcae52] font-black hidden sm:block">+</span>
-          <div class="text-center w-full sm:w-1/2">
-            <img src="${img2Url}" id="img-elem-${index}-2" alt="Hình 2" class="h-40 sm:h-48 w-full object-cover rounded-xl shadow border border-[#dcae52]/50">
-          </div>
-        </div>
-
-        <!-- Formatted Letter Blanks Placeholder -->
-        <div class="mt-3 flex items-center justify-center rounded-xl border-2 border-dashed border-[#dcae52] bg-[#fffbf0] py-3 px-4 shadow-inner max-w-full overflow-hidden">
-          <p class="font-mono-code text-lg sm:text-2xl font-black tracking-widest text-[#1b3d2f] text-center select-none break-words max-w-full leading-relaxed">
-            ${blanksHtml}
-          </p>
-        </div>
-
-        <!-- Hint Box -->
-        <div class="hint-box mt-3 items-center gap-2 rounded-xl bg-[#edf4ec] border border-[#2c5946]/30 px-4 py-2.5 text-xs sm:text-sm font-bold text-[#1b3d2f]">
-          <i data-lucide="lightbulb" class="h-4 w-4 text-[#dcae52] shrink-0"></i>
-          <span>Gợi ý: ${q.hint}</span>
-        </div>
-
-        <!-- Answer Area -->
-        <div class="answer-area rounded-xl border-l-8 border-[#aa2423] bg-[#fdf4e7] p-4 sm:p-5 shadow-md">
-          <h3 class="font-serif-title text-lg sm:text-xl font-bold text-[#aa2423] flex items-center gap-2">
-            <i data-lucide="check-circle-2" class="h-5 w-5"></i> Đáp án: ${q.answer}
-          </h3>
-          <p class="mt-2 text-sm sm:text-base leading-relaxed text-[#172d23]">
-            ${q.explanation}
-          </p>
-        </div>
-      `;
-      container.appendChild(panel);
-
-      // Dot button
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = `dot h-3 w-3 rounded-full bg-[#dcae52] ${index === 0 ? 'active' : ''}`;
-      dot.dataset.go = index;
-      dotsContainer.appendChild(dot);
-    });
-
-    lucide.createIcons();
-
-    // State variables
-    let panels = [...document.querySelectorAll('.question-panel')];
-    let dots = [...document.querySelectorAll('.dot')];
-    const progress = document.getElementById('progress-number');
-    const hintButton = document.getElementById('hint-button');
-    const hintBtnText = document.getElementById('hint-btn-text');
-    const answerButton = document.getElementById('answer-button');
-    const answerBtnText = document.getElementById('answer-btn-text');
-    const prevButton = document.getElementById('prev-button');
-    const nextButton = document.getElementById('next-button');
-    const nextLabel = document.getElementById('next-label');
-    const soundToggle = document.getElementById('sound-toggle');
-
-    let current = 0;
-    let seconds = 20;
-    let timer = null;
-    let soundEnabled = true;
-    let autoHintTriggered = false;
-
-    let isHintOpen = false;
-    let isAnswerOpen = false;
-
-    // Audio setup
+    // 2. AUDIO SYSTEM
     let audioCtx = null;
+    let soundEnabled = true;
+    const bgmPlayer = document.getElementById('bgm-player');
+
     function initAudio() {
       if (!audioCtx) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) audioCtx = new AudioContext();
+        audioCtx = new AudioContext();
       }
+      if(audioCtx.state === 'suspended') audioCtx.resume();
     }
 
     function playSound(type) {
-      if (!soundEnabled) return;
-      initAudio();
-      if (!audioCtx) return;
-
+      if (!soundEnabled || !audioCtx) return;
       try {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -479,244 +464,357 @@
         gain.connect(audioCtx.destination);
         const now = audioCtx.currentTime;
 
-        if (type === 'tick') {
-          osc.frequency.setValueAtTime(600, now);
+        if (type === 'start') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554.37, now + 0.1);
+          osc.frequency.setValueAtTime(659.25, now + 0.2);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          osc.start(now); osc.stop(now + 0.5);
+        } else if (type === 'tick') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(800, now);
           gain.gain.setValueAtTime(0.05, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-          osc.start(now);
-          osc.stop(now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.start(now); osc.stop(now + 0.1);
         } else if (type === 'answer') {
+          osc.type = 'square';
           osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.setValueAtTime(659.25, now + 0.1);
-          gain.gain.setValueAtTime(0.12, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
-          osc.start(now);
-          osc.stop(now + 0.4);
+          osc.frequency.setValueAtTime(659.25, now + 0.15);
+          osc.frequency.setValueAtTime(783.99, now + 0.3);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+          osc.start(now); osc.stop(now + 0.8);
         }
       } catch (e) {}
     }
 
-    function tick() {
-      const display = panels[current].querySelector('.timer-display');
-      if (display) display.textContent = seconds < 10 ? `0${seconds}` : seconds;
+    // 3. MAIN GAME LOGIC
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
 
-      // Auto trigger hint when countdown reaches 10 seconds
-      if (seconds === 10 && !autoHintTriggered) {
-        autoHintTriggered = true;
-        setHintState(true);
-      }
-
-      if (seconds > 0 && seconds <= 3) playSound('tick');
+      const container = document.getElementById('questions-container');
+      const progress = document.getElementById('progress-number');
+      const startBtn = document.getElementById('start-btn');
       
-      if (seconds <= 0) {
-        clearInterval(timer);
-        answerButton.classList.add('btn-attention');
-        return;
-      }
-      seconds--;
-    }
+      const hintButton = document.getElementById('hint-button');
+      const answerButton = document.getElementById('answer-button');
+      const prevButton = document.getElementById('prev-button');
+      const nextButton = document.getElementById('next-button');
 
-    function startTimer() {
-      clearInterval(timer);
-      seconds = 20;
-      autoHintTriggered = false;
-      tick();
-      timer = setInterval(tick, 1000);
-    }
+      let current = 0;
+      let seconds = 20;
+      let timer = null;
+      let autoHintTriggered = false;
+      let isHintOpen = false;
+      let isAnswerOpen = false;
+      let panels = []; // Array of DOM elements
 
-    function setHintState(open) {
-      isHintOpen = open;
-      const hintBox = panels[current].querySelector('.hint-box');
-      if (!hintBox) return;
+      // Render the DOM from gameData array
+      function renderGameDOM() {
+        container.innerHTML = '';
+        gameData.forEach((q, index) => {
+          const blanksHtml = generateBlanksHTML(q.answer);
+          const panel = document.createElement('article');
+          panel.className = `question-panel p-3 sm:p-5`;
+          panel.dataset.index = index;
+          panel.innerHTML = `
+            <div class="mb-2 flex flex-wrap items-start justify-between gap-2 border-b border-[#f0e6ce] pb-2">
+              <div class="max-w-[80%]">
+                <span class="inline-block rounded-md bg-[#f1ebd7] px-2 py-0.5 text-[10px] font-black uppercase text-[#a92322] border border-[#d7ad56]/40 mb-1">
+                  Câu ${(index + 1).toString().padStart(2, '0')}
+                </span>
+                <h2 class="font-serif-title mt-0 text-base md:text-lg font-bold text-[#17392b] leading-snug m-0">
+                  ${q.title}
+                </h2>
+              </div>
+              <div class="timer-box flex items-center gap-1 rounded-lg bg-[#17392b] px-2.5 py-1 text-white shadow-sm">
+                <i data-lucide="timer" class="h-3 w-3 text-[#fbe2a0] animate-pulse"></i>
+                <span class="timer-display font-mono-code text-lg font-black text-[#fbe2a0]">20</span>
+              </div>
+            </div>
 
-      if (isHintOpen) {
-        hintBox.classList.add('show');
-      } else {
-        hintBox.classList.remove('show');
-      }
-      hintBtnText.textContent = "Gợi Ý";
-    }
+            <!-- Image Area -->
+            <div class="image-area flex items-stretch justify-center gap-2 my-3 py-2 px-2 bg-[#f8f3e6] rounded-xl border border-[#d7ad56]/40 flex-wrap md:flex-nowrap">
+              <div class="w-full md:w-1/2 flex flex-col">
+                <div class="flex-1 min-h-[190px] md:min-h-[250px] bg-white rounded-lg border border-[#d7ad56]/60 p-1.5 shadow-sm flex items-center justify-center overflow-hidden">
+                  <img src="${q.img1}" loading="lazy" referrerpolicy="no-referrer"
+                       onerror="this.onerror=null;this.src='https://placehold.co/900x600/17392b/fbe2a0?text=%E1%BA%A2nh+1'"
+                       class="max-h-56 md:max-h-64 w-full h-auto object-contain rounded-md">
+                </div>
+                <div class="text-center text-[10px] sm:text-xs font-black uppercase tracking-wide text-[#a92322] mt-1">Hình 1</div>
+              </div>
+              <div class="hidden md:flex items-center justify-center w-6 text-xl text-[#d7ad56] font-black">+</div>
+              <div class="w-full md:w-1/2 flex flex-col">
+                <div class="flex-1 min-h-[190px] md:min-h-[250px] bg-white rounded-lg border border-[#d7ad56]/60 p-1.5 shadow-sm flex items-center justify-center overflow-hidden">
+                  <img src="${q.img2}" loading="lazy" referrerpolicy="no-referrer"
+                       onerror="this.onerror=null;this.src='https://placehold.co/900x600/17392b/fbe2a0?text=%E1%BA%A2nh+2'"
+                       class="max-h-56 md:max-h-64 w-full h-auto object-contain rounded-md">
+                </div>
+                <div class="text-center text-[10px] sm:text-xs font-black uppercase tracking-wide text-[#a92322] mt-1">Hình 2</div>
+              </div>
+            </div>
 
-    function setAnswerState(open) {
-      isAnswerOpen = open;
-      const answerBox = panels[current].querySelector('.answer-area');
-      if (!answerBox) return;
+            <!-- Blanks -->
+            <div class="blanks-container mt-2 flex items-center justify-center rounded-lg border-2 border-dashed border-[#d7ad56] bg-[#fffbf0] py-2 px-2 shadow-inner">
+              ${blanksHtml}
+            </div>
 
-      if (isAnswerOpen) {
-        answerBox.classList.add('open');
-        clearInterval(timer);
-        answerButton.classList.remove('btn-attention');
-        playSound('answer');
-      } else {
-        answerBox.classList.remove('open');
-      }
-      answerBtnText.textContent = "Đáp Án";
-    }
+            <!-- Hint Box -->
+            <div class="hint-box mt-2 items-start gap-2 rounded-lg bg-[#edf4ec] border border-[#254b39]/30 px-3 py-2 text-sm font-semibold text-[#17392b]">
+              <i data-lucide="lightbulb" class="h-4 w-4 text-[#d7ad56] shrink-0 mt-0.5"></i>
+              <span class="leading-tight">${q.hint}</span>
+            </div>
 
-    function showQuestion(index) {
-      current = index;
-      panels.forEach((panel, i) => panel.classList.toggle('active', i === current));
-      dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
-      
-      progress.textContent = `${current + 1} / ${panels.length}`;
-      nextLabel.textContent = current === panels.length - 1 ? "Chơi Lại" : "Câu Tiếp";
-      
-      answerButton.classList.remove('btn-attention');
-      setHintState(false);
-      setAnswerState(false);
-
-      startTimer();
-    }
-
-    // Event Listeners for Control Buttons
-    hintButton.addEventListener('click', () => {
-      setHintState(!isHintOpen);
-    });
-
-    answerButton.addEventListener('click', () => {
-      setAnswerState(!isAnswerOpen);
-    });
-
-    prevButton.addEventListener('click', () => {
-      const prevIndex = current === 0 ? panels.length - 1 : current - 1;
-      showQuestion(prevIndex);
-    });
-
-    nextButton.addEventListener('click', () => {
-      const nextIndex = current === panels.length - 1 ? 0 : current + 1;
-      showQuestion(nextIndex);
-    });
-
-    dots.forEach(dot => {
-      dot.addEventListener('click', () => showQuestion(Number(dot.dataset.go)));
-    });
-
-      // Image Customization Modal Handlers
-      const imgModal = document.getElementById('img-modal');
-      const editImgModalBtn = document.getElementById('edit-img-modal-btn');
-      const closeImgModal = document.getElementById('close-img-modal');
-      const saveImgBtn = document.getElementById('save-img-btn');
-      const resetImgBtn = document.getElementById('reset-img-btn');
-      const imgInput1 = document.getElementById('img-input-1');
-      const imgInput2 = document.getElementById('img-input-2');
-      const imgModalQnum = document.getElementById('img-modal-qnum');
-
-      editImgModalBtn.addEventListener('click', () => {
-        imgModalQnum.textContent = current + 1;
-        const currentImg1 = document.getElementById(`img-elem-${current}-1`).src;
-        const currentImg2 = document.getElementById(`img-elem-${current}-2`).src;
-        imgInput1.value = currentImg1;
-        imgInput2.value = currentImg2;
-
-        imgModal.classList.remove('opacity-0', 'pointer-events-none');
-      });
-
-      closeImgModal.addEventListener('click', () => {
-        imgModal.classList.add('opacity-0', 'pointer-events-none');
-      });
-
-      saveImgBtn.addEventListener('click', () => {
-        const val1 = imgInput1.value.trim();
-        const val2 = imgInput2.value.trim();
-
-        if (val1) {
-          document.getElementById(`img-elem-${current}-1`).src = val1;
-          customImages[`q_${current}_1`] = val1;
-        }
-        if (val2) {
-          document.getElementById(`img-elem-${current}-2`).src = val2;
-          customImages[`q_${current}_2`] = val2;
-        }
-
-        localStorage.setItem('custom_game_images', JSON.stringify(customImages));
-        imgModal.classList.add('opacity-0', 'pointer-events-none');
-      });
-
-      resetImgBtn.addEventListener('click', () => {
-        const orig = rawQuestions[current];
-        document.getElementById(`img-elem-${current}-1`).src = orig.img1;
-        document.getElementById(`img-elem-${current}-2`).src = orig.img2;
-
-        delete customImages[`q_${current}_1`];
-        delete customImages[`q_${current}_2`];
-        localStorage.setItem('custom_game_images', JSON.stringify(customImages));
-
-        imgInput1.value = orig.img1;
-        imgInput2.value = orig.img2;
-      });
-
-      // Scoreboard Modal Logic
-      const scoreboardToggle = document.getElementById('scoreboard-toggle');
-      const scoreModal = document.getElementById('score-modal');
-      const closeScoreModal = document.getElementById('close-score-modal');
-      const teamsList = document.getElementById('teams-list');
-      const addTeamBtn = document.getElementById('add-team-btn');
-      const resetScoresBtn = document.getElementById('reset-scores');
-
-      let teams = [
-        { name: 'Đội 1', score: 0 },
-        { name: 'Đội 2', score: 0 },
-        { name: 'Đội 3', score: 0 },
-        { name: 'Đội 4', score: 0 }
-      ];
-
-      function renderTeams() {
-        teamsList.innerHTML = '';
-        teams.forEach((team, index) => {
-          const teamRow = document.createElement('div');
-          teamRow.className = 'flex items-center justify-between rounded-xl bg-white p-3 border border-[#dcae52]/30 shadow-sm';
-          teamRow.innerHTML = `
-            <span class="font-bold text-[#1b3d2f]">${team.name}</span>
-            <div class="flex items-center gap-3">
-              <button type="button" class="sub-score h-7 w-7 rounded-lg bg-red-100 text-[#aa2423] font-black" data-index="${index}">-</button>
-              <span class="font-mono-code font-black text-lg text-[#aa2423] w-8 text-center">${team.score}</span>
-              <button type="button" class="add-score h-7 w-7 rounded-lg bg-green-100 text-[#1b3d2f] font-black" data-index="${index}">+</button>
+            <!-- Answer Area -->
+            <div class="answer-area rounded-lg border-l-4 border-[#a92322] bg-[#fdf4e7] px-3 py-2 mt-2">
+              <h3 class="font-serif-title text-base font-black text-[#a92322] flex items-center gap-1.5 mb-1 m-0">
+                <i data-lucide="check-circle-2" class="h-4 w-4"></i> ${q.answer}
+              </h3>
+              <p class="text-[13px] leading-relaxed text-[#17392b] font-medium m-0">
+                ${q.explanation}
+              </p>
             </div>
           `;
-          teamsList.appendChild(teamRow);
+          container.appendChild(panel);
         });
+        lucide.createIcons();
+        panels = [...document.querySelectorAll('.question-panel')];
+      }
 
-        document.querySelectorAll('.add-score').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            teams[e.target.dataset.index].score += 10;
-            renderTeams();
-          });
-        });
+      // Khởi tạo Game
+      renderGameDOM();
 
-        document.querySelectorAll('.sub-score').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            teams[e.target.dataset.index].score = Math.max(0, teams[e.target.dataset.index].score - 10);
-            renderTeams();
+      // Start Bấm
+      startBtn.addEventListener('click', () => {
+        initAudio(); playSound('start');
+        document.getElementById('start-screen').classList.add('hidden-overlay');
+        document.getElementById('game-main').classList.remove('blur-sm', 'pointer-events-none');
+        if(soundEnabled && bgmPlayer.src) bgmPlayer.play().catch(()=>{});
+        showQuestion(0);
+      });
+
+      function tick() {
+        if(!panels[current]) return;
+        const display = panels[current].querySelector('.timer-display');
+        if (display) display.textContent = seconds < 10 ? `0${seconds}` : seconds;
+
+        // Auto hint at 10s
+        if (seconds === 10 && !autoHintTriggered && !isAnswerOpen) {
+          autoHintTriggered = true; setHintState(true);
+        }
+
+        // Tick sound last 5s
+        if (seconds > 0 && seconds <= 5 && !isAnswerOpen) playSound('tick');
+        
+        if (seconds <= 0) {
+          clearInterval(timer);
+          if(!isAnswerOpen) answerButton.classList.add('btn-attention');
+          return;
+        }
+        seconds--;
+      }
+
+      function startTimer() {
+        clearInterval(timer);
+        seconds = 20;
+        autoHintTriggered = false;
+        tick();
+        timer = setInterval(tick, 1000);
+      }
+
+      function setHintState(open) {
+        if(!panels[current]) return;
+        isHintOpen = open;
+        const hintBox = panels[current].querySelector('.hint-box');
+        if (isHintOpen) hintBox.classList.add('show');
+        else hintBox.classList.remove('show');
+      }
+
+      function setAnswerState(open) {
+        if(!panels[current]) return;
+        isAnswerOpen = open;
+        const answerBox = panels[current].querySelector('.answer-area');
+        const blanksContainer = panels[current].querySelector('.blanks-container');
+        
+        if (isAnswerOpen) {
+          answerBox.classList.add('open');
+          blanksContainer.classList.add('answer-revealed');
+          blanksContainer.querySelectorAll('.letter-blank').forEach(b => {
+            if(b.dataset.char) b.textContent = b.dataset.char;
           });
+          clearInterval(timer);
+          answerButton.classList.remove('btn-attention');
+          playSound('answer');
+        } else {
+          answerBox.classList.remove('open');
+          blanksContainer.classList.remove('answer-revealed');
+          blanksContainer.querySelectorAll('.letter-blank').forEach(b => {
+            if(b.dataset.char) b.textContent = '_';
+          });
+        }
+      }
+
+      function showQuestion(index) {
+        if(gameData.length === 0) return;
+        current = index;
+        panels.forEach((panel, i) => panel.classList.toggle('active', i === current));
+        progress.textContent = `${current + 1} / ${gameData.length}`;
+        
+        answerButton.classList.remove('btn-attention');
+        setHintState(false);
+        setAnswerState(false);
+        startTimer();
+      }
+
+      hintButton.addEventListener('click', () => setHintState(!isHintOpen));
+      answerButton.addEventListener('click', () => setAnswerState(!isAnswerOpen));
+
+      prevButton.addEventListener('click', () => {
+        if(gameData.length === 0) return;
+        showQuestion(current === 0 ? gameData.length - 1 : current - 1);
+      });
+
+      nextButton.addEventListener('click', () => {
+        if(gameData.length === 0) return;
+        showQuestion(current === gameData.length - 1 ? 0 : current + 1);
+      });
+
+      // 4. CMS (Quản Lý Data)
+      const adminModal = document.getElementById('admin-modal');
+      const adminList = document.getElementById('admin-q-list');
+      const formArea = document.getElementById('admin-form-area');
+      const emptyState = document.getElementById('admin-empty-state');
+      
+      let editingId = null;
+
+      function saveToLocal() {
+        localStorage.setItem('hcm202_game_data_v3', JSON.stringify(gameData));
+      }
+
+      function renderAdminList() {
+        adminList.innerHTML = '';
+        gameData.forEach(q => {
+            const btn = document.createElement('button');
+            btn.className = `w-full text-left p-2 rounded border text-sm font-semibold truncate ${editingId === q.id ? 'bg-[#f7f0de] border-[#d7ad56] text-[#a92322]' : 'bg-white border-gray-200 hover:bg-gray-50'}`;
+            btn.textContent = `Câu: ${q.answer}`;
+            btn.onclick = () => openEditForm(q.id);
+            adminList.appendChild(btn);
         });
       }
 
-      scoreboardToggle.addEventListener('click', () => {
-        renderTeams();
-        scoreModal.classList.remove('opacity-0', 'pointer-events-none');
+      function openEditForm(id) {
+          editingId = id;
+          renderAdminList();
+          const q = gameData.find(x => x.id === id);
+          if(!q) return;
+
+          emptyState.classList.add('hidden');
+          formArea.classList.remove('hidden');
+
+          document.getElementById('edit-id').value = q.id;
+          document.getElementById('edit-title').value = q.title;
+          document.getElementById('edit-answer').value = q.answer;
+          document.getElementById('edit-hint').value = q.hint;
+          document.getElementById('edit-explanation').value = q.explanation;
+          document.getElementById('edit-img1').value = q.img1;
+          document.getElementById('edit-img2').value = q.img2;
+      }
+
+      document.getElementById('admin-btn').addEventListener('click', () => {
+          adminModal.classList.remove('hidden');
+          renderAdminList();
+          emptyState.classList.remove('hidden');
+          formArea.classList.add('hidden');
+          editingId = null;
       });
 
-      closeScoreModal.addEventListener('click', () => {
-        scoreModal.classList.add('opacity-0', 'pointer-events-none');
+      document.getElementById('close-admin').addEventListener('click', () => {
+          adminModal.classList.add('hidden');
+          renderGameDOM(); // Re-render if changed
+          showQuestion(0);
       });
 
-      addTeamBtn.addEventListener('click', () => {
-        teams.push({ name: `Đội ${teams.length + 1}`, score: 0 });
-        renderTeams();
+      document.getElementById('admin-add-new').addEventListener('click', () => {
+          const newId = Date.now();
+          const newQ = {
+              id: newId, title: "Câu hỏi mới", answer: "DAP AN", hint: "Gợi ý...", explanation: "Giải thích...",
+              img1: "https://placehold.co/600x400/eee/999?text=Anh+1", img2: "https://placehold.co/600x400/eee/999?text=Anh+2"
+          };
+          gameData.push(newQ);
+          saveToLocal();
+          openEditForm(newId);
       });
 
-      resetScoresBtn.addEventListener('click', () => {
-        teams.forEach(t => t.score = 0);
-        renderTeams();
+      document.getElementById('admin-save-btn').addEventListener('click', () => {
+          const id = parseInt(document.getElementById('edit-id').value);
+          const index = gameData.findIndex(x => x.id === id);
+          if(index > -1) {
+              gameData[index].title = document.getElementById('edit-title').value;
+              gameData[index].answer = document.getElementById('edit-answer').value.toUpperCase();
+              gameData[index].hint = document.getElementById('edit-hint').value;
+              gameData[index].explanation = document.getElementById('edit-explanation').value;
+              gameData[index].img1 = document.getElementById('edit-img1').value;
+              gameData[index].img2 = document.getElementById('edit-img2').value;
+              saveToLocal();
+              renderAdminList();
+              alert("Lưu câu hỏi thành công!");
+          }
       });
 
-      soundToggle.addEventListener('click', () => {
-        soundEnabled = !soundEnabled;
-        soundToggle.classList.toggle('opacity-50', !soundEnabled);
+      document.getElementById('admin-delete-btn').addEventListener('click', () => {
+          if(gameData.length <= 1) {
+              alert("Phải có ít nhất 1 câu hỏi!"); return;
+          }
+          if(confirm("Bạn có chắc muốn xóa câu này?")) {
+              const id = parseInt(document.getElementById('edit-id').value);
+              gameData = gameData.filter(x => x.id !== id);
+              saveToLocal();
+              editingId = null;
+              emptyState.classList.remove('hidden');
+              formArea.classList.add('hidden');
+              renderAdminList();
+          }
       });
 
-      // Start Q1
-      showQuestion(0);
+      // 5. CÀI ĐẶT AUDIO (Mở/Tắt và File)
+      const bgmModal = document.getElementById('bgm-modal');
+      const bgmFile = document.getElementById('bgm-file');
+      
+      const modalSoundToggle = document.getElementById('modal-sound-toggle');
+      const iconWrapper = document.getElementById('sound-icon-wrapper');
+      const modalSoundText = document.getElementById('modal-sound-text');
+
+      modalSoundToggle.addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          if (soundEnabled) {
+              iconWrapper.innerHTML = '<i data-lucide="volume-2" class="h-4 w-4"></i>';
+              modalSoundText.textContent = "Đang Bật";
+              modalSoundToggle.classList.replace('bg-gray-400', 'bg-[#17392b]');
+              initAudio();
+              if (bgmPlayer.src && bgmPlayer.paused) bgmPlayer.play().catch(()=>{});
+          } else {
+              iconWrapper.innerHTML = '<i data-lucide="volume-x" class="h-4 w-4"></i>';
+              modalSoundText.textContent = "Đã Tắt";
+              modalSoundToggle.classList.replace('bg-[#17392b]', 'bg-gray-400');
+              bgmPlayer.pause();
+          }
+          lucide.createIcons(); // Re-render Lucide correctly
+      });
+
+      document.getElementById('music-btn').addEventListener('click', () => bgmModal.classList.remove('hidden'));
+      document.getElementById('close-bgm').addEventListener('click', () => bgmModal.classList.add('hidden'));
+
+      document.getElementById('save-bgm').addEventListener('click', () => {
+          if (bgmFile.files.length > 0) {
+              const fileURL = URL.createObjectURL(bgmFile.files[0]);
+              bgmPlayer.src = fileURL;
+          }
+          if (soundEnabled && bgmPlayer.src) bgmPlayer.play().catch(()=>{});
+          bgmModal.classList.add('hidden');
+      });
+
     });
   </script>
 </body>
