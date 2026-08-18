@@ -50,7 +50,7 @@
       pointer-events: none;
     }
 
-    /* Quiz Panels - Compact */
+    /* Quiz Panels */
     .question-panel {
       display: none;
       opacity: 0;
@@ -63,10 +63,18 @@
       transform: translateY(0);
     }
 
-    /* Image cards: show the complete image, never crop top/bottom */
-    .image-area img { object-fit: contain !important; object-position: center; display: block; }
+    /* Image cards */
+    .image-area img { 
+      object-fit: contain !important; 
+      object-position: center; 
+      display: block; 
+      transition: transform 0.3s ease;
+    }
+    .image-area img:hover {
+      transform: scale(1.02);
+    }
 
-    /* Answer and Hint toggles */
+    /* Answer and Hint area */
     .answer-area {
       max-height: 0;
       opacity: 0;
@@ -94,20 +102,13 @@
       gap: 0.5rem;
       width: 100%;
     }
-    .hint-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-      border-radius: 0.5rem;
-      padding: 0.5rem 0.7rem;
-    }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(-5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Words formatting to prevent overflow - Optimized */
+    /* Words formatting */
     .word-group {
       display: inline-flex;
       gap: 0.2rem;
@@ -139,7 +140,7 @@
     }
     .btn-attention { animation: pulse-attention 1.2s infinite ease-in-out; }
 
-    /* Custom Scrollbar for Admin Panel */
+    /* Custom Scrollbar */
     .admin-scroll::-webkit-scrollbar { width: 6px; }
     .admin-scroll::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
     .admin-scroll::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px; }
@@ -151,26 +152,27 @@
   <!-- Âm thanh nền -->
   <audio id="bgm-player" loop></audio>
 
+  <!-- Start Screen -->
   <div id="start-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#17392b]/95 text-center px-4">
     <div class="max-w-2xl bg-[#f6f0df] p-8 md:p-10 rounded-3xl shadow-2xl border-4 border-[#d7ad56] transform transition-transform hover:scale-105 duration-500">
       <div class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#a92322] text-[#fbe2a0] shadow-lg border-4 border-[#d7ad56] mb-4">
         <i data-lucide="gamepad-2" class="h-8 w-8"></i>
       </div>
-      <p class="text-xs font-bold uppercase tracking-[0.25em] text-[#a92322] mb-2">Trò Chơi Tương Tác</p>
+      <p class="text-xs font-bold uppercase tracking-[0.25em] text-[#a92322] mb-2">Trò Chơi Tương Tác Vui Nhộn</p>
       <h1 class="font-serif-title text-4xl md:text-5xl font-black text-[#17392b] mb-3 leading-tight">
         Đuổi Hình Bắt Chữ
       </h1>
       <h2 class="text-lg md:text-xl font-bold text-[#254b39] mb-8">
         Chương 3: Chủ nghĩa xã hội và thời kỳ quá độ lên chủ nghĩa xã hội
       </h2>
-      <button id="start-btn" class="inline-flex items-center gap-2 bg-[#a92322] hover:bg-[#8c1d1c] text-white text-lg font-black py-3 px-10 rounded-full shadow-[0_8px_20px_rgba(169,35,34,0.4)] transition-all hover:-translate-y-1">
+      <button id="start-btn" class="inline-flex items-center gap-2 bg-[#a92322] hover:bg-[#8c1d1c] text-white text-lg font-black py-3 px-10 rounded-full shadow-[0_8px_20px_rgba(169,35,34,0.4)] transition-all hover:-translate-y-1 cursor-pointer">
         <i data-lucide="play-circle" class="h-6 w-6"></i> BẮT ĐẦU CHƠI
       </button>
       <p class="mt-4 text-xs text-[#254b39]/70 font-semibold italic">Nhấn nút để khởi động trò chơi và hệ thống âm thanh</p>
     </div>
   </div>
 
-  <!-- Modal Cài Nhạc Nền & Âm Thanh -->
+  <!-- Modal Cài Nhạc Nền -->
   <div id="bgm-modal" class="fixed inset-0 z-[60] hidden bg-black/60 flex items-center justify-center backdrop-blur-sm px-4">
     <div class="bg-white p-5 rounded-2xl w-full max-w-sm shadow-2xl border-2 border-[#d7ad56]">
         <h3 class="font-serif-title text-xl font-black text-[#17392b] mb-4 flex items-center gap-2">
@@ -184,51 +186,45 @@
         
         <div class="mb-5 flex items-center justify-between bg-gray-50 p-3 rounded-xl border border-gray-200">
             <label class="text-sm font-black text-[#17392b]">Hiệu ứng âm thanh</label>
-            <button id="modal-sound-toggle" class="px-3 py-1.5 bg-[#17392b] text-white text-sm font-bold rounded-lg flex items-center gap-1.5 transition-colors">
+            <button id="modal-sound-toggle" class="px-3 py-1.5 bg-[#17392b] text-white text-sm font-bold rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer">
                 <span id="sound-icon-wrapper"><i data-lucide="volume-2" class="h-4 w-4"></i></span>
                 <span id="modal-sound-text">Đang Bật</span>
             </button>
         </div>
 
         <div class="flex justify-end gap-2">
-            <button id="close-bgm" class="px-4 py-2 border-2 border-gray-300 font-bold text-sm rounded-xl text-gray-700 hover:bg-gray-100 transition">Đóng</button>
-            <button id="save-bgm" class="px-4 py-2 bg-[#a92322] font-bold text-sm text-white rounded-xl hover:bg-[#8c1d1c] transition">Lưu & Phát Nhạc</button>
+            <button id="close-bgm" class="px-4 py-2 border-2 border-gray-300 font-bold text-sm rounded-xl text-gray-700 hover:bg-gray-100 transition cursor-pointer">Đóng</button>
+            <button id="save-bgm" class="px-4 py-2 bg-[#a92322] font-bold text-sm text-white rounded-xl hover:bg-[#8c1d1c] transition cursor-pointer">Lưu & Phát Nhạc</button>
         </div>
     </div>
   </div>
 
-  <!-- Modal Quản Lý Dữ Liệu (CMS) -->
+  <!-- Modal Admin CMS -->
   <div id="admin-modal" class="fixed inset-0 z-[70] hidden bg-black/70 flex items-center justify-center backdrop-blur-md px-4 py-6">
     <div class="bg-white rounded-2xl w-full max-w-5xl h-[90vh] flex flex-col shadow-2xl border-2 border-[#d7ad56] overflow-hidden">
         
-        <!-- Modal Header -->
         <div class="bg-[#17392b] text-white p-4 flex justify-between items-center border-b-4 border-[#a92322]">
             <h3 class="font-serif-title text-xl font-black flex items-center gap-2">
                 <i data-lucide="database" class="h-5 w-5 text-[#fbe2a0]"></i> Quản Lý Nội Dung Game
             </h3>
-            <button id="close-admin" class="hover:bg-white/20 p-1.5 rounded-lg transition"><i data-lucide="x" class="h-5 w-5"></i></button>
+            <button id="close-admin" class="hover:bg-white/20 p-1.5 rounded-lg transition cursor-pointer"><i data-lucide="x" class="h-5 w-5"></i></button>
         </div>
 
-        <!-- Modal Body (2 columns) -->
         <div class="flex-1 flex overflow-hidden">
-            <!-- Col 1: List of Questions -->
             <div class="w-1/3 bg-gray-50 border-r border-gray-200 flex flex-col">
                 <div class="p-3 border-b border-gray-200">
-                    <button id="admin-add-new" class="w-full bg-[#17392b] hover:bg-[#254b39] text-white text-sm font-bold py-2 rounded-lg flex items-center justify-center gap-2 transition">
+                    <button id="admin-add-new" class="w-full bg-[#17392b] hover:bg-[#254b39] text-white text-sm font-bold py-2 rounded-lg flex items-center justify-center gap-2 transition cursor-pointer">
                         <i data-lucide="plus-circle" class="h-4 w-4"></i> Thêm câu hỏi mới
                     </button>
                 </div>
-                <div id="admin-q-list" class="flex-1 overflow-y-auto admin-scroll p-2 space-y-2">
-                    <!-- JS generated list -->
-                </div>
+                <div id="admin-q-list" class="flex-1 overflow-y-auto admin-scroll p-2 space-y-2"></div>
             </div>
 
-            <!-- Col 2: Editor Form -->
             <div class="w-2/3 p-5 overflow-y-auto admin-scroll bg-white">
                 <div id="admin-form-area" class="hidden">
                     <div class="flex justify-between items-center mb-4">
                         <h4 class="text-lg font-black text-[#a92322]">Chỉnh sửa câu hỏi</h4>
-                        <button id="admin-delete-btn" class="text-red-500 hover:bg-red-50 text-sm font-bold py-1.5 px-3 rounded-lg border border-red-200 flex items-center gap-1 transition">
+                        <button id="admin-delete-btn" class="text-red-500 hover:bg-red-50 text-sm font-bold py-1.5 px-3 rounded-lg border border-red-200 flex items-center gap-1 transition cursor-pointer">
                             <i data-lucide="trash-2" class="h-4 w-4"></i> Xóa Câu
                         </button>
                     </div>
@@ -241,35 +237,35 @@
                             <input type="text" id="edit-title" class="w-full border-2 border-gray-300 p-2 text-sm rounded-lg focus:border-[#17392b] outline-none">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 mb-1">Đáp án (Hệ thống tự động tạo dấu gạch dưới `_`)</label>
-                            <input type="text" id="edit-answer" placeholder="Vd: ĐẠI ĐOÀN KẾT" class="w-full border-2 border-gray-300 p-2 text-sm font-black text-[#a92322] rounded-lg focus:border-[#17392b] outline-none uppercase">
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Đáp án</label>
+                            <input type="text" id="edit-answer" class="w-full border-2 border-gray-300 p-2 text-sm font-black text-[#a92322] rounded-lg focus:border-[#17392b] outline-none uppercase">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 mb-1">Gợi ý 1 (xuất hiện sau 10 giây)</label>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Gợi ý 1</label>
                             <textarea id="edit-hint1" rows="2" class="w-full border-2 border-gray-300 p-2 text-sm rounded-lg focus:border-[#17392b] outline-none"></textarea>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 mb-1">Gợi ý 2 (xuất hiện sau 20 giây)</label>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Gợi ý 2</label>
                             <textarea id="edit-hint2" rows="2" class="w-full border-2 border-gray-300 p-2 text-sm rounded-lg focus:border-[#17392b] outline-none"></textarea>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 mb-1">Lời giải thích (Sau khi có đáp án)</label>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Lời giải thích</label>
                             <textarea id="edit-explanation" rows="2" class="w-full border-2 border-gray-300 p-2 text-sm rounded-lg focus:border-[#17392b] outline-none"></textarea>
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-bold text-gray-700 mb-1">Link Ảnh 1 (URL)</label>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Link Ảnh 1 (URL / SVG)</label>
                                 <input type="text" id="edit-img1" class="w-full border-2 border-gray-300 p-2 text-xs rounded-lg focus:border-[#17392b] outline-none">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-gray-700 mb-1">Link Ảnh 2 (URL)</label>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Link Ảnh 2 (URL / SVG)</label>
                                 <input type="text" id="edit-img2" class="w-full border-2 border-gray-300 p-2 text-xs rounded-lg focus:border-[#17392b] outline-none">
                             </div>
                         </div>
                     </div>
 
                     <div class="mt-6 flex justify-end gap-3">
-                        <button id="admin-save-btn" class="bg-[#a92322] hover:bg-[#8c1d1c] text-white font-bold py-2.5 px-6 rounded-xl shadow-md transition">Lưu Thay Đổi</button>
+                        <button id="admin-save-btn" class="bg-[#a92322] hover:bg-[#8c1d1c] text-white font-bold py-2.5 px-6 rounded-xl shadow-md transition cursor-pointer">Lưu Thay Đổi</button>
                     </div>
                 </div>
                 
@@ -286,7 +282,7 @@
     <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-1.5">
       <div class="flex items-center gap-2">
         <div class="hidden sm:flex h-7 w-7 items-center justify-center rounded-lg bg-[#a92322] text-[#fbe2a0] shadow-sm border border-[#d7ad56]/40">
-          <i data-lucide="users" class="h-4 w-4"></i>
+          <i data-lucide="sparkles" class="h-4 w-4"></i>
         </div>
         <div>
           <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#d7ad56] m-0">Chương 3</p>
@@ -294,10 +290,10 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button id="admin-btn" type="button" class="flex h-7 px-2.5 gap-1.5 items-center rounded-md border border-gray-400/30 bg-white/10 text-white transition hover:bg-white/20 text-[11px] font-bold" title="Chỉnh sửa nội dung">
+        <button id="admin-btn" type="button" class="flex h-7 px-2.5 gap-1.5 items-center rounded-md border border-gray-400/30 bg-white/10 text-white transition hover:bg-white/20 text-[11px] font-bold cursor-pointer" title="Chỉnh sửa nội dung">
           <i data-lucide="settings" class="h-3 w-3"></i> <span class="hidden sm:inline">Quản Lý</span>
         </button>
-        <button id="music-btn" type="button" class="flex h-7 px-2.5 gap-1.5 items-center rounded-md border border-[#d7ad56]/50 bg-white/10 text-[#fbe2a0] transition hover:bg-white/20 text-[11px] font-bold">
+        <button id="music-btn" type="button" class="flex h-7 px-2.5 gap-1.5 items-center rounded-md border border-[#d7ad56]/50 bg-white/10 text-[#fbe2a0] transition hover:bg-white/20 text-[11px] font-bold cursor-pointer">
           <i data-lucide="music" class="h-3 w-3"></i> <span class="hidden sm:inline">Nhạc & Âm Thanh</span>
         </button>
         <div class="flex items-center gap-1.5 rounded-full border border-[#d7ad56]/80 bg-[#172d23] px-2.5 py-0.5 text-[11px] font-bold text-[#fbe2a0]">
@@ -312,28 +308,27 @@
     <section class="overflow-hidden rounded-3xl border-2 border-[#d7ad56]/80 bg-[#fffdf8] shadow-xl relative">
       <div class="h-2 bg-gradient-to-r from-[#17392b] via-[#a92322] to-[#d7ad56]"></div>
 
-      <!-- Dynamic Questions will be injected here -->
       <div id="questions-container"></div>
 
       <!-- Control Bar -->
       <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#d7ad56]/40 bg-[#f7f0de] p-3 sm:px-6">
         <div class="flex items-center gap-2">
-          <button id="prev-button" type="button" class="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#17392b] bg-white px-3 py-2 text-sm font-bold text-[#17392b] transition hover:bg-[#17392b] hover:text-white shadow-sm">
+          <button id="prev-button" type="button" class="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#17392b] bg-white px-3 py-2 text-sm font-bold text-[#17392b] transition hover:bg-[#17392b] hover:text-white shadow-sm cursor-pointer">
             <i data-lucide="arrow-left" class="h-4 w-4"></i>
             <span class="hidden sm:inline">Câu Trước</span>
           </button>
-          <button id="hint-button" type="button" class="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#d7ad56] bg-white px-4 py-2 text-sm font-bold text-[#a92322] transition hover:bg-[#fff9e6] shadow-sm">
+          <button id="hint-button" type="button" class="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#d7ad56] bg-white px-4 py-2 text-sm font-bold text-[#a92322] transition hover:bg-[#fff9e6] shadow-sm cursor-pointer">
             <i data-lucide="lightbulb" class="h-4 w-4"></i>
             <span id="hint-btn-text">Gợi Ý</span>
           </button>
         </div>
 
         <div class="flex items-center gap-2">
-          <button id="answer-button" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-[#a92322] px-4 py-2 text-sm font-bold text-white shadow-md transition hover:bg-[#8c1d1c]">
+          <button id="answer-button" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-[#a92322] px-4 py-2 text-sm font-bold text-white shadow-md transition hover:bg-[#8c1d1c] cursor-pointer">
             <i data-lucide="check-circle-2" class="h-4 w-4"></i>
             <span id="ans-btn-text">Đáp Án</span>
           </button>
-          <button id="next-button" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-[#17392b] px-3 py-2 text-sm font-bold text-white shadow-md transition hover:bg-[#254b39]">
+          <button id="next-button" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-[#17392b] px-3 py-2 text-sm font-bold text-white shadow-md transition hover:bg-[#254b39] cursor-pointer">
             <span id="next-label" class="hidden sm:inline">Câu Tiếp</span>
             <i data-lucide="arrow-right" class="h-4 w-4"></i>
           </button>
@@ -343,113 +338,111 @@
   </main>
 
   <script>
-    // 1. DỮ LIỆU GỐC & QUẢN LÝ LOCAL STORAGE
     const rawQuestions = [
       {
-  "id": 1,
-  "title": "Giai đoạn đầu của hình thái kinh tế - xã hội cộng sản chủ nghĩa",
-  "answer": "CHỦ NGHĨA XÃ HỘI",
-  "hint1": "Là một chế độ xã hội tốt đẹp.",
-  "hint2": "Bắt đầu bằng chữ C.",
-  "explanation": "Chủ nghĩa xã hội là giai đoạn thấp, tức giai đoạn đầu của hình thái kinh tế - xã hội cộng sản chủ nghĩa.",
-  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22210%22%20r%3D%2252%22%20fill%3D%22%23d8a07a%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22145%22%20r%3D%2234%22%20fill%3D%22%23d8a07a%22%2F%3E%3Cpath%20d%3D%22M235%20355c0-72%2035-115%2065-115s65%2043%2065%20115z%22%20fill%3D%22%23a92322%22%2F%3E%3Ccircle%20cx%3D%22490%22%20cy%3D%22215%22%20r%3D%2252%22%20fill%3D%22%23c98f6a%22%2F%3E%3Ccircle%20cx%3D%22490%22%20cy%3D%22145%22%20r%3D%2234%22%20fill%3D%22%23c98f6a%22%2F%3E%3Cpath%20d%3D%22M425%20355c0-72%2035-115%2065-115s65%2043%2065%20115z%22%20fill%3D%22%2317392b%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22250%22%20r%3D%2252%22%20fill%3D%22%23e0b08b%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22180%22%20r%3D%2234%22%20fill%3D%22%23e0b08b%22%2F%3E%3Cpath%20d%3D%22M325%20390c0-82%2035-132%2065-132s65%2050%2065%20132z%22%20fill%3D%22%23d7ad56%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
-  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M180%20450h540%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22300%22%20r%3D%2292%22%20fill%3D%22%23edf4ec%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22255%22%20r%3D%2228%22%20fill%3D%22%23d8a07a%22%2F%3E%3Cpath%20d%3D%22M397%20390c0-62%2028-95%2053-95s53%2033%2053%2095%22%20fill%3D%22%23a92322%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22300%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%228%22%20stroke-dasharray%3D%2218%2018%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
-},
+        "id": 1,
+        "title": "Chế độ xã hội là giai đoạn đầu của hình thái kinh tế - xã hội cộng sản chủ nghĩa",
+        "answer": "CHỦ NGHĨA XÃ HỘI",
+        "hint1": "Là một chế độ xã hội tốt đẹp, giải phóng con người khỏi áp bức, bất công.",
+        "hint2": "Cụm từ gồm 4 từ, bắt đầu bằng chữ C.",
+        "explanation": "Chủ nghĩa xã hội được tiếp cận ở nhiều góc độ: là phong trào thực tiễn, trào lưu tư tưởng, một khoa học và là chế độ xã hội tốt đẹp - giai đoạn đầu của hình thái kinh tế - xã hội cộng sản chủ nghĩa.",
+        "img1": "images/chu_nghia.png",
+        "img2": "images/xa_hoi.png"
+      },
       {
-  "id": 2,
-  "title": "Khoảng thời gian chuyển từ xã hội này sang xã hội khác",
-  "answer": "THỜI KỲ QUÁ ĐỘ",
-  "hint1": "Là giai đoạn chuyển tiếp.",
-  "hint2": "Gồm 3 từ, bắt đầu bằng T.",
-  "explanation": "Giữa chủ nghĩa tư bản và chủ nghĩa cộng sản có một thời kỳ quá độ; với nước chưa có CNTB phát triển cao, thời kỳ này cần khá lâu dài.",
-  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22450%22%20cy%3D%22300%22%20r%3D%22125%22%20fill%3D%22%23fff%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M450%20300l-1-78M450%20300l55%2040%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2215%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22300%22%20r%3D%2216%22%20fill%3D%22%23d7ad56%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
-  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M135%20425L350%20240h80l215%20185h-90L390%20300%20225%20425z%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M180%20430h540%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M315%20390l75-70%2078%2070%22%20fill%3D%22none%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2218%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
-},
+        "id": 2,
+        "title": "Thời kỳ cải biến cách mạng từ xã hội tư bản chủ nghĩa sang xã hội cộng sản chủ nghĩa",
+        "answer": "THỜI KỲ QUÁ ĐỘ",
+        "hint1": "Đối với các nước chưa trải qua CNTB phát triển, đây là một thời kỳ khá lâu dài.",
+        "hint2": "Cụm từ gồm 4 từ, bắt đầu bằng chữ T.",
+        "explanation": "Theo C. Mác và V.I. Lênin: 'Giữa xã hội tư bản chủ nghĩa và xã hội cộng sản chủ nghĩa là một thời kỳ cải biến cách mạng từ xã hội nọ sang xã hội kia' - đó chính là thời kỳ quá độ.",
+        "img1": "images/thoi_ky.png",
+        "img2": "images/qua_do.png"
+      },
       {
-  "id": 3,
-  "title": "Tiền đề vật chất quan trọng của sự ra đời chủ nghĩa xã hội",
-  "answer": "LỰC LƯỢNG SẢN XUẤT",
-  "hint1": "Gắn với máy móc, công cụ và năng lực sản xuất.",
-  "hint2": "Hai từ, bắt đầu bằng L.",
-  "explanation": "Sự phát triển của lực lượng sản xuất là một trong hai tiền đề vật chất quan trọng dẫn tới sự ra đời của hình thái kinh tế - xã hội cộng sản chủ nghĩa.",
-  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22170%22%20y%3D%22220%22%20width%3D%22500%22%20height%3D%22220%22%20rx%3D%2218%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M220%20440V195h105v245M575%20440V195h50v245%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22300%22%20r%3D%2258%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2214%22%2F%3E%3Cpath%20d%3D%22M400%20255v90M355%20300h90%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
-  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22450%22%20cy%3D%22170%22%20r%3D%2238%22%20fill%3D%22%23d8a07a%22%2F%3E%3Cpath%20d%3D%22M365%20395c0-105%2050-160%2085-160s85%2055%2085%20160z%22%20fill%3D%22%2317392b%22%2F%3E%3Cpath%20d%3D%22M390%20265h120%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%2225%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22170%22%20r%3D%2248%22%20fill%3D%22none%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M410%20420h80%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
-},
+        "id": 3,
+        "title": "Một trong hai tiền đề vật chất quan trọng nhất cho sự ra đời của chủ nghĩa xã hội",
+        "answer": "LỰC LƯỢNG SẢN XUẤT",
+        "hint1": "Được cơ khí hóa, hiện đại hóa và mang tính xã hội hóa ngày càng cao.",
+        "hint2": "Cụm từ gồm 4 từ, bắt đầu bằng chữ L.",
+        "explanation": "Sự phát triển mạnh mẽ của lực lượng sản xuất cùng với sự trưởng thành của giai cấp công nhân là hai tiền đề kinh tế - xã hội dẫn tới sự sụp đổ tất yếu của chủ nghĩa tư bản.",
+        "img1": "images/luc_luong.png",
+        "img2": "images/san_xuat.png"
+      },
       {
-  "id": 4,
-  "title": "Giai cấp do nền đại công nghiệp sinh ra và trưởng thành",
-  "answer": "GIAI CẤP CÔNG NHÂN",
-  "hint1": "Là lực lượng xã hội do chủ nghĩa tư bản tạo ra.",
-  "hint2": "Ba từ, bắt đầu bằng G.",
-  "explanation": "Sự trưởng thành của giai cấp công nhân là tiền đề chính trị - xã hội quan trọng của cách mạng xã hội chủ nghĩa.",
-  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22155%22%20y%3D%22220%22%20width%3D%22590%22%20height%3D%22220%22%20rx%3D%2218%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M195%20440v-245h80v245M635%20440V195h80v245%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22315%22%20r%3D%2275%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2214%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22315%22%20r%3D%2233%22%20fill%3D%22%23d7ad56%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
-  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M330%20420c0-120%2070-180%20120-180s120%2060%20120%20180%22%20fill%3D%22%23a92322%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22180%22%20r%3D%2255%22%20fill%3D%22%23d8a07a%22%2F%3E%3Cpath%20d%3D%22M395%20160q55-62%20110%200%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M430%20280l-35%2090M470%20280l35%2090%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
-},
+        "id": 4,
+        "title": "Giai cấp là 'con đẻ' của nền đại công nghiệp, lực lượng lãnh đạo cách mạng vô sản",
+        "answer": "GIAI CẤP CÔNG NHÂN",
+        "hint1": "Đội tiền phong lãnh đạo giai cấp này chính là Đảng Cộng sản.",
+        "hint2": "Cụm từ gồm 4 từ, bắt đầu bằng chữ G.",
+        "explanation": "Giai cấp công nhân là con đẻ của nền đại công nghiệp cơ khí, trưởng thành vượt bậc về số lượng và chất lượng, có sứ mệnh lịch sử lãnh đạo cách mạng xã hội chủ nghĩa.",
+        "img1": "images/giai_cap.png",
+        "img2": "images/cong_nhan.png"
+      },
       {
-  "id": 5,
-  "title": "Hình thức kinh tế trung gian Lênin yêu cầu đi xuyên qua ở nước tiểu nông",
-  "answer": "CHỦ NGHĨA TƯ BẢN NHÀ NƯỚC",
-  "hint1": "Kết hợp hai khái niệm: tư bản và nhà nước.",
-  "hint2": "Bắt đầu bằng C.",
-  "explanation": "Lênin coi chủ nghĩa tư bản nhà nước là hình thức trung gian cần sử dụng để phát triển lực lượng sản xuất ở nước tiểu nông.",
-  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22330%22%20cy%3D%22310%22%20r%3D%2295%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M285%20310h90M330%20265v90%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M250%20175h160%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
-  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22290%22%20y%3D%22180%22%20width%3D%22320%22%20height%3D%22250%22%20rx%3D%2215%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M340%20180v-45h220v45M340%20260h220M340%20330h220%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22230%22%20r%3D%2212%22%20fill%3D%22%23d7ad56%22%2F%3E%3Ccircle%20cx%3D%22500%22%20cy%3D%22230%22%20r%3D%2212%22%20fill%3D%22%23d7ad56%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
-},
+        "id": 5,
+        "title": "Hình thức kinh tế trung gian mà Lênin yêu cầu các nước tiểu nông đi xuyên qua",
+        "answer": "CHỦ NGHĨA TƯ BẢN NHÀ NƯỚC",
+        "hint1": "Dưới Chính quyền Xôviết, Lênin cho rằng hình thức này có thể là '3/4 chủ nghĩa xã hội'.",
+        "hint2": "Cụm từ gồm 6 từ, bắt đầu bằng chữ C.",
+        "explanation": "Lênin khẳng định: 'Trong một nước tiểu nông, trước hết các đồng chí phải bắc những chiếc cầu nhỏ vững chắc, đi xuyên qua chủ nghĩa tư bản nhà nước, tiến lên chủ nghĩa xã hội'.",
+        "img1": "images/tu_ban.png",
+        "img2": "images/nha_nuoc.png"
+      },
       {
-  "id": 6,
-  "title": "Hình ảnh Lênin dùng để nói về cách tiến từng bước lên chủ nghĩa xã hội",
-  "answer": "BẮC NHỮNG CHIẾC CẦU NHỎ",
-  "hint1": "Một hình ảnh ví von về quá trình đi từng bước.",
-  "hint2": "Cụm từ bắt đầu bằng B.",
-  "explanation": "Lênin yêu cầu “bắc những chiếc cầu nhỏ vững chắc” xuyên qua chủ nghĩa tư bản nhà nước để tiến lên CNXH.",
-  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M140%20420h620%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M170%20400l190-160h90l190%20160h-85L405%20300%20255%20400z%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M405%20302v98%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2214%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
-  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M140%20450h110M300%20450h110M460%20450h110M620%20450h110%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M120%20390q75-95%20150%200t150%200t150%200t150%200%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%2242%22%2F%3E%3Cpath%20d%3D%22M170%20335L720%20335%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2218%2020%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
-},
+        "id": 6,
+        "title": "Hình ảnh ẩn dụ của Lênin về cách thức tiến từng bước vững chắc lên chủ nghĩa xã hội",
+        "answer": "BẮC NHỮNG CHIẾC CẦU NHỎ",
+        "hint1": "Lênin khuyên các nước chưa qua CNTB phát triển không chủ quan, nóng vội.",
+        "hint2": "Cụm từ gồm 5 từ, bắt đầu bằng chữ B.",
+        "explanation": "Lênin ví việc sử dụng các hình thức kinh tế trung gian như 'bắc những chiếc cầu nhỏ vững chắc' để đưa nền kinh tế tiểu nông tiến từng bước lên CNXH.",
+        "img1": "images/bac_cau.png",
+        "img2": "images/cau_nho.png"
+      },
       {
-  "id": 7,
-  "title": "Thành tựu cần tiếp thu để phát triển nhanh lực lượng sản xuất",
-  "answer": "KHOA HỌC VÀ CÔNG NGHỆ",
-  "hint1": "Gắn với phòng thí nghiệm, máy tính và kỹ thuật hiện đại.",
-  "hint2": "Bắt đầu bằng K.",
-  "explanation": "Giáo trình nhấn mạnh phải kế thừa tinh hoa nhân loại, đặc biệt là khoa học và công nghệ, để xây dựng nền kinh tế hiện đại.",
-  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M300%20175h170l95%2095v155H300z%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M470%20175v95h95%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M355%20350h170M355%20390h110%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
-  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22275%22%20y%3D%22190%22%20width%3D%22350%22%20height%3D%22220%22%20rx%3D%2220%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Crect%20x%3D%22350%22%20y%3D%22250%22%20width%3D%22200%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M315%20235v-40M380%20410v35M450%20410v45M520%20410v35M585%20235v-40%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
-},
+        "id": 7,
+        "title": "Những tri thức hiện đại mà người cộng sản phải 'dùng cả hai tay' để học hỏi, kế thừa",
+        "answer": "KHOA HỌC VÀ CÔNG NGHỆ",
+        "hint1": "Lênin khẳng định phải biết làm giàu trí óc bằng tất cả kho tàng tri thức nhân loại.",
+        "hint2": "Cụm từ gồm 5 từ, bắt đầu bằng chữ K.",
+        "explanation": "Trong quá trình xây dựng CNXH, việc học hỏi và kế thừa khoa học, công nghệ, kỹ thuật hiện đại của nhân loại là yếu tố quyết định để nâng cao năng suất lao động.",
+        "img1": "images/khoa_hoc.png",
+        "img2": "images/cong_nghe.png"
+      },
       {
-  "id": 8,
-  "title": "Quan hệ kinh tế - xã hội phải phù hợp với trình độ của lực lượng sản xuất",
-  "answer": "QUAN HỆ SẢN XUẤT",
-  "hint1": "Liên quan đến cách con người tổ chức các quan hệ trong sản xuất.",
-  "hint2": "Hai từ, bắt đầu bằng Q.",
-  "explanation": "Quan hệ sản xuất phải phù hợp với trình độ phát triển của lực lượng sản xuất; khi phù hợp sẽ thúc đẩy lực lượng sản xuất.",
-  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22220%22%20r%3D%2245%22%20fill%3D%22%23d8a07a%22%2F%3E%3Cpath%20d%3D%22M250%20390c0-90%2038-125%2070-125s70%2035%2070%20125%22%20fill%3D%22%23a92322%22%2F%3E%3Ccircle%20cx%3D%22580%22%20cy%3D%22220%22%20r%3D%2245%22%20fill%3D%22%23c98f6a%22%2F%3E%3Cpath%20d%3D%22M510%20390c0-90%2038-125%2070-125s70%2035%2070%20125%22%20fill%3D%22%2317392b%22%2F%3E%3Cpath%20d%3D%22M390%20285h120%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22285%22%20r%3D%2222%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
-  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22200%22%20y%3D%22210%22%20width%3D%22500%22%20height%3D%22230%22%20rx%3D%2218%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M250%20260h400M250%20325h400M250%20390h400%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22325%22%20cy%3D%22295%22%20r%3D%2218%22%20fill%3D%22%23f8f3e6%22%2F%3E%3Ccircle%20cx%3D%22575%22%20cy%3D%22360%22%20r%3D%2218%22%20fill%3D%22%23f8f3e6%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
-},
+        "id": 8,
+        "title": "Yếu tố trong xã hội tư bản trở nên lỗi thời, trở thành 'xiềng xích' của lực lượng sản xuất",
+        "answer": "QUAN HỆ SẢN XUẤT",
+        "hint1": "Trong CNXH, yếu tố này dựa trên chế độ công hữu về tư liệu sản xuất chủ yếu.",
+        "hint2": "Cụm từ gồm 4 từ, bắt đầu bằng chữ Q.",
+        "explanation": "C. Mác chỉ rõ: Từ chỗ là những hình thức phát triển của các lực lượng sản xuất, những quan hệ ấy trở thành những xiềng xích của các lực lượng sản xuất. Khi đó bắt đầu thời đại một cuộc cách mạng xã hội.",
+        "img1": "images/quan_he.png",
+        "img2": "images/san_xuat.png"
+      },
       {
-  "id": 9,
-  "title": "Một đặc trưng kinh tế cơ bản của chủ nghĩa xã hội đối với tư liệu sản xuất chủ yếu",
-  "answer": "CÔNG HỮU",
-  "hint1": "Nhiều người cùng làm chủ thay vì một cá nhân sở hữu.",
-  "hint2": "Một từ, bắt đầu bằng C.",
-  "explanation": "Giáo trình nêu quan hệ sản xuất của CNXH dựa trên chế độ công hữu về tư liệu sản xuất chủ yếu.",
-  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M230%20300l90-90%2090%2090v130H230z%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M295%20430v-70h50v70M240%20300h160%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M430%20330c35-65%2085-65%20120%200%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%2225%22%2F%3E%3Ccircle%20cx%3D%22490%22%20cy%3D%22335%22%20r%3D%2225%22%20fill%3D%22%23d7ad56%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
-  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M180%20380c70-115%20150-115%20225%200%2075-115%20155-115%20225%200%22%20fill%3D%22none%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M300%20280l55%2055M600%20280l-55%2055%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2225%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22290%22%20r%3D%2242%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
-},
+        "id": 9,
+        "title": "Chế độ sở hữu về tư liệu sản xuất chủ yếu - đặc trưng kinh tế bản chất của CNXH",
+        "answer": "CÔNG HỮU",
+        "hint1": "Đối lập hoàn toàn với chế độ chiếm hữu tư nhân tư bản chủ nghĩa.",
+        "hint2": "Từ gồm 2 tiếng, bắt đầu bằng chữ C.",
+        "explanation": "Chủ nghĩa xã hội có nền kinh tế phát triển cao dựa trên lực lượng sản xuất hiện đại và chế độ công hữu về tư liệu sản xuất chủ yếu, phân phối chủ yếu theo lao động.",
+        "img1": "images/cong.png",
+        "img2": "images/huu.png"
+      },
       {
-  "id": 10,
-  "title": "Khái niệm quan trọng giải thích con đường đi lên CNXH của Việt Nam",
-  "answer": "BỎ QUA CHẾ ĐỘ TƯ BẢN CHỦ NGHĨA",
-  "hint1": "Không có nghĩa là bỏ qua mọi thành tựu của nhân loại.",
-  "hint2": "Cụm đầu tiên là “BỎ QUA”.",
-  "explanation": "Bỏ qua chế độ tư bản chủ nghĩa là không xác lập vị trí thống trị của quan hệ sản xuất và kiến trúc thượng tầng tư bản chủ nghĩa, nhưng vẫn tiếp thu các thành tựu của nhân loại.",
-  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22450%22%20cy%3D%22305%22%20r%3D%22120%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2216%22%2F%3E%3Cpath%20d%3D%22M390%20305h120%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M460%20250l65%2055-65%2055%22%20fill%3D%22none%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
-  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22450%22%20cy%3D%22305%22%20r%3D%2282%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Crect%20x%3D%22390%22%20y%3D%22210%22%20width%3D%22120%22%20height%3D%2238%22%20rx%3D%2212%22%20fill%3D%22%2317392b%22%2F%3E%3Cpath%20d%3D%22M410%20260q40%2035%2080%200M360%20355q90%2070%20180%200%22%20fill%3D%22none%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22405%22%20cy%3D%22315%22%20r%3D%2213%22%20fill%3D%22%2317392b%22%2F%3E%3Ccircle%20cx%3D%22495%22%20cy%3D%22315%22%20r%3D%2213%22%20fill%3D%22%2317392b%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
-}
+        "id": 10,
+        "title": "Con đường phát triển quá độ lên CNXH của Việt Nam đối với nước chưa trải qua CNTB phát triển",
+        "answer": "BỎ QUA CHẾ ĐỘ TƯ BẢN CHỦ NGHĨA",
+        "hint1": "Là không xác lập vị trí thống trị của quan hệ sản xuất và kiến trúc thượng tầng TBCN.",
+        "hint2": "Cụm từ gồm 7 từ, bắt đầu bằng chữ B.",
+        "explanation": "Bỏ qua chế độ tư bản chủ nghĩa nghĩa là bỏ qua việc xác lập vị trí thống trị của QHSX và KTTT tư bản chủ nghĩa, nhưng tiếp thu, kế thừa các thành tựu mà nhân loại đạt được dưới CNTB.",
+        "img1": "images/bo_qua.png",
+        "img2": "images/tu_ban_chu_nghia.png"
+      }
     ];
 
-    let gameData = JSON.parse(localStorage.getItem('ch3_cnxh_game_data_v2')) || rawQuestions;
+    let gameData = JSON.parse(localStorage.getItem('ch3_cnxh_game_data_v5')) || rawQuestions;
 
-    // Helper: Tạo chuỗi ký tự ẩn _
     function generateBlanksHTML(answer) {
       const words = answer.trim().split(/\s+/);
       let html = '<div class="flex flex-wrap justify-center items-center w-full">';
@@ -469,7 +462,6 @@
       return html;
     }
 
-    // 2. AUDIO SYSTEM
     let audioCtx = null;
     let soundEnabled = true;
     const bgmPlayer = document.getElementById('bgm-player');
@@ -517,7 +509,6 @@
       } catch (e) {}
     }
 
-    // 3. MAIN GAME LOGIC
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
 
@@ -533,12 +524,10 @@
       let current = 0;
       let seconds = 30;
       let timer = null;
-      let autoHintTriggered = false;
-      let isHintOpen = false;
+      let isHintOpen = 0;
       let isAnswerOpen = false;
-      let panels = []; // Array of DOM elements
+      let panels = [];
 
-      // Render the DOM from gameData array
       function renderGameDOM() {
         container.innerHTML = '';
         gameData.forEach((q, index) => {
@@ -562,7 +551,7 @@
               </div>
             </div>
 
-            <!-- Image Area -->
+            <!-- Image Container -->
             <div class="image-area flex items-stretch justify-center gap-2 my-3 py-2 px-2 bg-[#f8f3e6] rounded-xl border border-[#d7ad56]/40 flex-wrap md:flex-nowrap">
               <div class="w-full md:w-1/2 flex flex-col">
                 <div class="flex-1 min-h-[190px] md:min-h-[250px] bg-white rounded-lg border border-[#d7ad56]/60 p-1.5 shadow-sm flex items-center justify-center overflow-hidden">
@@ -583,24 +572,24 @@
               </div>
             </div>
 
-            <!-- Blanks -->
+            <!-- Blanks Area -->
             <div class="blanks-container mt-2 flex items-center justify-center rounded-lg border-2 border-dashed border-[#d7ad56] bg-[#fffbf0] py-2 px-2 shadow-inner">
               ${blanksHtml}
             </div>
 
-            <!-- Hint Boxes -->
+            <!-- Hint Boxes (Đồng bộ Icon key-round cho cả Gợi Ý 1 & Gợi Ý 2) -->
             <div class="hint-stack mt-2">
-              <div class="hint-box hint-1 items-start gap-2 bg-[#edf4ec] border border-[#254b39]/30 text-sm font-semibold text-[#17392b]">
-                <i data-lucide="lightbulb" class="h-4 w-4 text-[#d7ad56] shrink-0 mt-0.5"></i>
+              <div class="hint-box hint-1 items-start gap-2 bg-[#edf4ec] border border-[#254b39]/30 text-sm font-semibold text-[#17392b] p-2 rounded-lg">
+                <i data-lucide="key-round" class="h-4 w-4 text-[#d7ad56] shrink-0 mt-0.5"></i>
                 <span class="leading-tight"><strong>Gợi ý 1:</strong> ${q.hint1 || ''}</span>
               </div>
-              <div class="hint-box hint-2 items-start gap-2 bg-[#fff5dc] border border-[#d7ad56]/50 text-sm font-semibold text-[#17392b]">
+              <div class="hint-box hint-2 items-start gap-2 bg-[#fff5dc] border border-[#d7ad56]/50 text-sm font-semibold text-[#17392b] p-2 rounded-lg">
                 <i data-lucide="key-round" class="h-4 w-4 text-[#a92322] shrink-0 mt-0.5"></i>
                 <span class="leading-tight"><strong>Gợi ý 2:</strong> ${q.hint2 || ''}</span>
               </div>
             </div>
 
-            <!-- Answer Area -->
+            <!-- Explanation Area -->
             <div class="answer-area rounded-lg border-l-4 border-[#a92322] bg-[#fdf4e7] px-3 py-2 mt-2">
               <h3 class="font-serif-title text-base font-black text-[#a92322] flex items-center gap-1.5 mb-1 m-0">
                 <i data-lucide="check-circle-2" class="h-4 w-4"></i> ${q.answer}
@@ -616,10 +605,8 @@
         panels = [...document.querySelectorAll('.question-panel')];
       }
 
-      // Khởi tạo Game
       renderGameDOM();
 
-      // Start Bấm
       startBtn.addEventListener('click', () => {
         initAudio(); playSound('start');
         document.getElementById('start-screen').classList.add('hidden-overlay');
@@ -633,11 +620,9 @@
         const display = panels[current].querySelector('.timer-display');
         if (display) display.textContent = seconds < 10 ? `0${seconds}` : seconds;
 
-        // Hint 1 at 20s remaining (10s elapsed), Hint 2 at 10s remaining (20s elapsed)
         if (seconds === 20 && !isHintOpen && !isAnswerOpen) setHintState(1);
         if (seconds === 10 && isHintOpen < 2 && !isAnswerOpen) setHintState(2);
 
-        // Tick sound last 5s
         if (seconds > 0 && seconds <= 5 && !isAnswerOpen) playSound('tick');
         
         if (seconds <= 0) {
@@ -651,7 +636,6 @@
       function startTimer() {
         clearInterval(timer);
         seconds = 30;
-        autoHintTriggered = false;
         isHintOpen = 0;
         tick();
         timer = setInterval(tick, 1000);
@@ -664,10 +648,9 @@
         const h2 = panels[current].querySelector('.hint-2');
         if (level >= 1) h1.classList.add('show'); else h1.classList.remove('show');
         if (level >= 2) h2.classList.add('show'); else h2.classList.remove('show');
-        const text = document.getElementById('hint-btn-text');
-        if (level === 0) text.textContent = 'Gợi Ý';
-        else if (level === 1) text.textContent = 'Gợi Ý 1';
-        else text.textContent = 'Gợi Ý 2';
+        
+        // Tên nút luôn hiển thị cố định là "Gợi Ý"
+        document.getElementById('hint-btn-text').textContent = 'Gợi Ý';
       }
 
       function setAnswerState(open) {
@@ -719,23 +702,21 @@
         showQuestion(current === gameData.length - 1 ? 0 : current + 1);
       });
 
-      // 4. CMS (Quản Lý Data)
       const adminModal = document.getElementById('admin-modal');
       const adminList = document.getElementById('admin-q-list');
       const formArea = document.getElementById('admin-form-area');
       const emptyState = document.getElementById('admin-empty-state');
-      
       let editingId = null;
 
       function saveToLocal() {
-        localStorage.setItem('ch3_cnxh_game_data_v2', JSON.stringify(gameData));
+        localStorage.setItem('ch3_cnxh_game_data_v5', JSON.stringify(gameData));
       }
 
       function renderAdminList() {
         adminList.innerHTML = '';
         gameData.forEach(q => {
             const btn = document.createElement('button');
-            btn.className = `w-full text-left p-2 rounded border text-sm font-semibold truncate ${editingId === q.id ? 'bg-[#f7f0de] border-[#d7ad56] text-[#a92322]' : 'bg-white border-gray-200 hover:bg-gray-50'}`;
+            btn.className = `w-full text-left p-2 rounded border text-sm font-semibold truncate cursor-pointer ${editingId === q.id ? 'bg-[#f7f0de] border-[#d7ad56] text-[#a92322]' : 'bg-white border-gray-200 hover:bg-gray-50'}`;
             btn.textContent = `Câu: ${q.answer}`;
             btn.onclick = () => openEditForm(q.id);
             adminList.appendChild(btn);
@@ -771,7 +752,7 @@
 
       document.getElementById('close-admin').addEventListener('click', () => {
           adminModal.classList.add('hidden');
-          renderGameDOM(); // Re-render if changed
+          renderGameDOM();
           showQuestion(0);
       });
 
@@ -779,7 +760,7 @@
           const newId = Date.now();
           const newQ = {
               id: newId, title: "Câu hỏi mới", answer: "DAP AN", hint1: "Gợi ý 1...", hint2: "Gợi ý 2...", explanation: "Giải thích...",
-              img1: "https://placehold.co/600x400/eee/999?text=Anh+1", img2: "https://placehold.co/600x400/eee/999?text=Anh+2"
+              img1: "https://placehold.co/900x600/17392b/fbe2a0?text=Anh+1", img2: "https://placehold.co/900x600/17392b/fbe2a0?text=Anh+2"
           };
           gameData.push(newQ);
           saveToLocal();
@@ -818,10 +799,8 @@
           }
       });
 
-      // 5. CÀI ĐẶT AUDIO (Mở/Tắt và File)
       const bgmModal = document.getElementById('bgm-modal');
       const bgmFile = document.getElementById('bgm-file');
-      
       const modalSoundToggle = document.getElementById('modal-sound-toggle');
       const iconWrapper = document.getElementById('sound-icon-wrapper');
       const modalSoundText = document.getElementById('modal-sound-text');
@@ -840,7 +819,7 @@
               modalSoundToggle.classList.replace('bg-[#17392b]', 'bg-gray-400');
               bgmPlayer.pause();
           }
-          lucide.createIcons(); // Re-render Lucide correctly
+          lucide.createIcons();
       });
 
       document.getElementById('music-btn').addEventListener('click', () => bgmModal.classList.remove('hidden'));
