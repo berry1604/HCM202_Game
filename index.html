@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đuổi Hình Bắt Chữ - Chương 5: Đại Đoàn Kết</title>
+  <title>Đuổi Hình Bắt Chữ - Chương 3: Chủ nghĩa xã hội và thời kỳ quá độ lên chủ nghĩa xã hội</title>
   
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
@@ -88,6 +88,19 @@
     .hint-box.show {
       display: flex;
     }
+    .hint-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      width: 100%;
+    }
+    .hint-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.7rem;
+    }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(-5px); }
@@ -148,7 +161,7 @@
         Đuổi Hình Bắt Chữ
       </h1>
       <h2 class="text-lg md:text-xl font-bold text-[#254b39] mb-8">
-        Chương 5: Đại Đoàn Kết Toàn Dân Tộc
+        Chương 3: Chủ nghĩa xã hội và thời kỳ quá độ lên chủ nghĩa xã hội
       </h2>
       <button id="start-btn" class="inline-flex items-center gap-2 bg-[#a92322] hover:bg-[#8c1d1c] text-white text-lg font-black py-3 px-10 rounded-full shadow-[0_8px_20px_rgba(169,35,34,0.4)] transition-all hover:-translate-y-1">
         <i data-lucide="play-circle" class="h-6 w-6"></i> BẮT ĐẦU CHƠI
@@ -232,8 +245,12 @@
                             <input type="text" id="edit-answer" placeholder="Vd: ĐẠI ĐOÀN KẾT" class="w-full border-2 border-gray-300 p-2 text-sm font-black text-[#a92322] rounded-lg focus:border-[#17392b] outline-none uppercase">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 mb-1">Gợi ý (Bao gồm dữ kiện & Chữ cái đầu)</label>
-                            <textarea id="edit-hint" rows="2" class="w-full border-2 border-gray-300 p-2 text-sm rounded-lg focus:border-[#17392b] outline-none"></textarea>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Gợi ý 1 (xuất hiện sau 10 giây)</label>
+                            <textarea id="edit-hint1" rows="2" class="w-full border-2 border-gray-300 p-2 text-sm rounded-lg focus:border-[#17392b] outline-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Gợi ý 2 (xuất hiện sau 20 giây)</label>
+                            <textarea id="edit-hint2" rows="2" class="w-full border-2 border-gray-300 p-2 text-sm rounded-lg focus:border-[#17392b] outline-none"></textarea>
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 mb-1">Lời giải thích (Sau khi có đáp án)</label>
@@ -272,8 +289,8 @@
           <i data-lucide="users" class="h-4 w-4"></i>
         </div>
         <div>
-          <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#d7ad56] m-0">Chương 5</p>
-          <h1 class="font-serif-title text-base sm:text-lg font-bold tracking-tight text-white m-0">Đại Đoàn Kết Toàn Dân Tộc</h1>
+          <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#d7ad56] m-0">Chương 3</p>
+          <h1 class="font-serif-title text-base sm:text-lg font-bold tracking-tight text-white m-0">Chủ Nghĩa Xã Hội & Thời Kỳ Quá Độ</h1>
         </div>
       </div>
       <div class="flex items-center gap-2">
@@ -329,98 +346,108 @@
     // 1. DỮ LIỆU GỐC & QUẢN LÝ LOCAL STORAGE
     const rawQuestions = [
       {
-        id: 1,
-        title: "Chiến lược mang tính sống còn, quyết định thành công của cách mạng",
-        answer: "ĐẠI ĐOÀN KẾT",
-        hint: "Là chiến lược bao trùm được nhắc đến trong câu: '... thành công, đại thành công'. Chữ cái đầu: Đ",
-        explanation: "<strong>Đại đoàn kết toàn dân tộc</strong> là chiến lược lâu dài, nhất quán của cách mạng Việt Nam. Bác khẳng định đây là nhân tố quyết định thành bại.",
-        img1: "https://tse2.mm.bing.net/th/id/OIP.kNkffXsTI06H7YLEQV92mAAAAA?r=0&w=400&h=400&rs=1&pid=ImgDetMain&o=7&rm=3",
-        img2: "https://anh.24h.com.vn/upload/2-2014/images/2014-05-08/1399527027-huong-ve-bien-dong-7.jpg"
-      },
+  "id": 1,
+  "title": "Giai đoạn đầu của hình thái kinh tế - xã hội cộng sản chủ nghĩa",
+  "answer": "CHỦ NGHĨA XÃ HỘI",
+  "hint1": "Là một chế độ xã hội tốt đẹp.",
+  "hint2": "Bắt đầu bằng chữ C.",
+  "explanation": "Chủ nghĩa xã hội là giai đoạn thấp, tức giai đoạn đầu của hình thái kinh tế - xã hội cộng sản chủ nghĩa.",
+  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22210%22%20r%3D%2252%22%20fill%3D%22%23d8a07a%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22145%22%20r%3D%2234%22%20fill%3D%22%23d8a07a%22%2F%3E%3Cpath%20d%3D%22M235%20355c0-72%2035-115%2065-115s65%2043%2065%20115z%22%20fill%3D%22%23a92322%22%2F%3E%3Ccircle%20cx%3D%22490%22%20cy%3D%22215%22%20r%3D%2252%22%20fill%3D%22%23c98f6a%22%2F%3E%3Ccircle%20cx%3D%22490%22%20cy%3D%22145%22%20r%3D%2234%22%20fill%3D%22%23c98f6a%22%2F%3E%3Cpath%20d%3D%22M425%20355c0-72%2035-115%2065-115s65%2043%2065%20115z%22%20fill%3D%22%2317392b%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22250%22%20r%3D%2252%22%20fill%3D%22%23e0b08b%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22180%22%20r%3D%2234%22%20fill%3D%22%23e0b08b%22%2F%3E%3Cpath%20d%3D%22M325%20390c0-82%2035-132%2065-132s65%2050%2065%20132z%22%20fill%3D%22%23d7ad56%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
+  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M180%20450h540%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22300%22%20r%3D%2292%22%20fill%3D%22%23edf4ec%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22255%22%20r%3D%2228%22%20fill%3D%22%23d8a07a%22%2F%3E%3Cpath%20d%3D%22M397%20390c0-62%2028-95%2053-95s53%2033%2053%2095%22%20fill%3D%22%23a92322%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22300%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%228%22%20stroke-dasharray%3D%2218%2018%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
+},
       {
-        id: 2,
-        title: "Vế cuối trong câu nói nổi tiếng của Chủ tịch Hồ Chí Minh về đoàn kết",
-        answer: "ĐẠI THÀNH CÔNG",
-        hint: "Luận điểm chân lý: 'Đoàn kết, đoàn kết, đại đoàn kết...' Vế sau là gì? Chữ cái đầu: Đ",
-        explanation: "Luận điểm chân lý: <em>\"Đoàn kết, đoàn kết, đại đoàn kết. Thành công, thành công, đại thành công!\"</em>",
-        img1: "https://tse2.mm.bing.net/th/id/OIP.kNkffXsTI06H7YLEQV92mAAAAA?r=0&w=400&h=400&rs=1&pid=ImgDetMain&o=7&rm=3",
-        img2: "https://tse4.mm.bing.net/th/id/OIP.f6l0Ijhk0-3Lyosom0TuiwHaEw?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
-      },
+  "id": 2,
+  "title": "Khoảng thời gian chuyển từ xã hội này sang xã hội khác",
+  "answer": "THỜI KỲ QUÁ ĐỘ",
+  "hint1": "Là giai đoạn chuyển tiếp.",
+  "hint2": "Gồm 3 từ, bắt đầu bằng T.",
+  "explanation": "Giữa chủ nghĩa tư bản và chủ nghĩa cộng sản có một thời kỳ quá độ; với nước chưa có CNTB phát triển cao, thời kỳ này cần khá lâu dài.",
+  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22450%22%20cy%3D%22300%22%20r%3D%22125%22%20fill%3D%22%23fff%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M450%20300l-1-78M450%20300l55%2040%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2215%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22300%22%20r%3D%2216%22%20fill%3D%22%23d7ad56%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
+  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M135%20425L350%20240h80l215%20185h-90L390%20300%20225%20425z%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M180%20430h540%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M315%20390l75-70%2078%2070%22%20fill%3D%22none%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2218%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
+},
       {
-        id: 3,
-        title: "Một trong 8 chữ mục đích của Đảng Lao động Việt Nam (1951)",
-        answer: "PHỤNG SỰ TỔ QUỐC",
-        hint: "Cụm từ thể hiện sự cống hiến, hy sinh vì đất nước. Chữ cái đầu: P",
-        explanation: "Ngày 3/3/1951, Bác Tuyên bố: Mục đích của Đảng gồm 8 chữ là: <strong>ĐOÀN KẾT TOÀN DÂN, PHỤNG SỰ TỔ QUỐC</strong>.",
-        img1: "https://img.lsvn.vn/resize/th/upload/2024/11/09/untitled-17100192.png",
-        img2: "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Vietnam.svg"
-      },
+  "id": 3,
+  "title": "Tiền đề vật chất quan trọng của sự ra đời chủ nghĩa xã hội",
+  "answer": "LỰC LƯỢNG SẢN XUẤT",
+  "hint1": "Gắn với máy móc, công cụ và năng lực sản xuất.",
+  "hint2": "Hai từ, bắt đầu bằng L.",
+  "explanation": "Sự phát triển của lực lượng sản xuất là một trong hai tiền đề vật chất quan trọng dẫn tới sự ra đời của hình thái kinh tế - xã hội cộng sản chủ nghĩa.",
+  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22170%22%20y%3D%22220%22%20width%3D%22500%22%20height%3D%22220%22%20rx%3D%2218%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M220%20440V195h105v245M575%20440V195h50v245%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22300%22%20r%3D%2258%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2214%22%2F%3E%3Cpath%20d%3D%22M400%20255v90M355%20300h90%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
+  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22450%22%20cy%3D%22170%22%20r%3D%2238%22%20fill%3D%22%23d8a07a%22%2F%3E%3Cpath%20d%3D%22M365%20395c0-105%2050-160%2085-160s85%2055%2085%20160z%22%20fill%3D%22%2317392b%22%2F%3E%3Cpath%20d%3D%22M390%20265h120%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%2225%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22170%22%20r%3D%2248%22%20fill%3D%22none%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M410%20420h80%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
+},
       {
-        id: 4,
-        title: "Cội nguồn chung để Bác khuyên ta phải khoan hồng đại độ với đồng bào",
-        answer: "CON LẠC CHÁU HỒNG",
-        hint: "Gắn liền với truyền thuyết nòi giống của dân tộc Việt Nam. Chữ cái đầu: C",
-        explanation: "Bác căn dặn: <em>\"Ta phải nhận rằng đã là con Lạc cháu Hồng thì ai cũng có ít hay nhiều lòng ái quốc...\"</em>",
-        img1: "https://toplist.vn/images/800px/con-rong-chau-tien-919436.jpg",
-        img2: "https://vanvn.vn/wp-content/uploads/2026/06/chim-lac-vanvn.jpg"
-      },
+  "id": 4,
+  "title": "Giai cấp do nền đại công nghiệp sinh ra và trưởng thành",
+  "answer": "GIAI CẤP CÔNG NHÂN",
+  "hint1": "Là lực lượng xã hội do chủ nghĩa tư bản tạo ra.",
+  "hint2": "Ba từ, bắt đầu bằng G.",
+  "explanation": "Sự trưởng thành của giai cấp công nhân là tiền đề chính trị - xã hội quan trọng của cách mạng xã hội chủ nghĩa.",
+  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22155%22%20y%3D%22220%22%20width%3D%22590%22%20height%3D%22220%22%20rx%3D%2218%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M195%20440v-245h80v245M635%20440V195h80v245%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22315%22%20r%3D%2275%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2214%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22315%22%20r%3D%2233%22%20fill%3D%22%23d7ad56%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
+  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M330%20420c0-120%2070-180%20120-180s120%2060%20120%20180%22%20fill%3D%22%23a92322%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22180%22%20r%3D%2255%22%20fill%3D%22%23d8a07a%22%2F%3E%3Cpath%20d%3D%22M395%20160q55-62%20110%200%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M430%20280l-35%2090M470%20280l35%2090%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
+},
       {
-        id: 5,
-        title: "Lực lượng làm nền tảng, 'nền gốc' của khối đại đoàn kết",
-        answer: "LIÊN MINH CÔNG NÔNG",
-        hint: "Sự kết hợp giữa 2 giai cấp nòng cốt nhất trong xã hội. Chữ cái đầu: L",
-        explanation: "Công nhân và nông dân là lực lượng đông đảo nhất, tạo thành khối <strong>liên minh công nông</strong> làm nền tảng vững chắc.",
-        img1: "https://cafefcdn.com/zoom/700_438/203337114487263232/2022/12/12/photo1670836284297-1670836285080122319043.jpg",
-        img2: "https://api.sovaba.travel/uploads/nhung_cau_ho_xuat_phat_tu_doi_song_binh_di_b3536beada.png"
-      },
+  "id": 5,
+  "title": "Hình thức kinh tế trung gian Lênin yêu cầu đi xuyên qua ở nước tiểu nông",
+  "answer": "CHỦ NGHĨA TƯ BẢN NHÀ NƯỚC",
+  "hint1": "Kết hợp hai khái niệm: tư bản và nhà nước.",
+  "hint2": "Bắt đầu bằng C.",
+  "explanation": "Lênin coi chủ nghĩa tư bản nhà nước là hình thức trung gian cần sử dụng để phát triển lực lượng sản xuất ở nước tiểu nông.",
+  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22330%22%20cy%3D%22310%22%20r%3D%2295%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M285%20310h90M330%20265v90%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M250%20175h160%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
+  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22290%22%20y%3D%22180%22%20width%3D%22320%22%20height%3D%22250%22%20rx%3D%2215%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M340%20180v-45h220v45M340%20260h220M340%20330h220%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22230%22%20r%3D%2212%22%20fill%3D%22%23d7ad56%22%2F%3E%3Ccircle%20cx%3D%22500%22%20cy%3D%22230%22%20r%3D%2212%22%20fill%3D%22%23d7ad56%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
+},
       {
-        id: 6,
-        title: "Khối đại đoàn kết toàn dân tộc được tập hợp thành tổ chức nào?",
-        answer: "MẶT TRẬN DÂN TỘC THỐNG NHẤT",
-        hint: "Nơi quy tụ các tổ chức và cá nhân yêu nước trong và ngoài nước. Chữ cái đầu: M",
-        explanation: "<strong>Mặt trận dân tộc thống nhất</strong> là hình thức tổ chức của khối đại đoàn kết toàn dân tộc, nơi quy tụ các tổ chức và cá nhân yêu nước, cùng hướng tới mục tiêu chung của dân tộc.",
-        img1: "https://alltop.vn/backend/media/images/posts/1919/Bai%20tho%20hay%20ve%20Ngay%20thanh%20lap%20Mat%20tran%20To%20quoc%20Viet%20Nam%2010/9-229248.jpg",
-        img2: "https://anh.24h.com.vn/upload/2-2014/images/2014-05-08/1399527027-huong-ve-bien-dong-7.jpg"
-      },
+  "id": 6,
+  "title": "Hình ảnh Lênin dùng để nói về cách tiến từng bước lên chủ nghĩa xã hội",
+  "answer": "BẮC NHỮNG CHIẾC CẦU NHỎ",
+  "hint1": "Một hình ảnh ví von về quá trình đi từng bước.",
+  "hint2": "Cụm từ bắt đầu bằng B.",
+  "explanation": "Lênin yêu cầu “bắc những chiếc cầu nhỏ vững chắc” xuyên qua chủ nghĩa tư bản nhà nước để tiến lên CNXH.",
+  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M140%20420h620%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M170%20400l190-160h90l190%20160h-85L405%20300%20255%20400z%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M405%20302v98%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2214%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
+  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M140%20450h110M300%20450h110M460%20450h110M620%20450h110%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M120%20390q75-95%20150%200t150%200t150%200t150%200%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%2242%22%2F%3E%3Cpath%20d%3D%22M170%20335L720%20335%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2218%2020%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
+},
       {
-        id: 7,
-        title: "Nguyên tắc hoạt động của Mặt trận dân tộc thống nhất",
-        answer: "HIỆP THƯƠNG DÂN CHỦ",
-        hint: "Các thành viên cùng bàn bạc công khai để đi đến nhất trí. Chữ cái đầu: H",
-        explanation: "Mặt trận hoạt động theo nguyên tắc <strong>hiệp thương dân chủ</strong>: mọi vấn đề được đưa ra bàn bạc công khai để đi đến nhất trí, không áp đặt.",
-        img1: "https://png.pngtree.com/png-clipart/20250104/original/pngtree-team-conference-table-png-image_19523994.png",
-        img2: "https://img.lsvn.vn/resize/th/upload/2025/10/17/z25077215364754016d86ba7cea1dd4f08fe5849be5206-14320754.jpg"
-      },
+  "id": 7,
+  "title": "Thành tựu cần tiếp thu để phát triển nhanh lực lượng sản xuất",
+  "answer": "KHOA HỌC VÀ CÔNG NGHỆ",
+  "hint1": "Gắn với phòng thí nghiệm, máy tính và kỹ thuật hiện đại.",
+  "hint2": "Bắt đầu bằng K.",
+  "explanation": "Giáo trình nhấn mạnh phải kế thừa tinh hoa nhân loại, đặc biệt là khoa học và công nghệ, để xây dựng nền kinh tế hiện đại.",
+  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M300%20175h170l95%2095v155H300z%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M470%20175v95h95%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M355%20350h170M355%20390h110%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
+  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22275%22%20y%3D%22190%22%20width%3D%22350%22%20height%3D%22220%22%20rx%3D%2220%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Crect%20x%3D%22350%22%20y%3D%22250%22%20width%3D%22200%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M315%20235v-40M380%20410v35M450%20410v45M520%20410v35M585%20235v-40%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
+},
       {
-        id: 8,
-        title: "Phương châm lấy cái chung để hạn chế cái riêng",
-        answer: "CẦU ĐỒNG TỒN DỊ",
-        hint: "Tìm điểm tương đồng, đồng thời giữ lại những điểm khác biệt. Chữ cái đầu: C",
-        explanation: "Hồ Chí Minh nêu phương châm <strong>cầu đồng tồn dị</strong>, tức là lấy cái chung để hạn chế cái riêng, trên cơ sở đó tạo sự đoàn kết gắn bó lâu dài.",
-        img1: "https://assets.zyrosite.com/cdn-cgi/image/format%3Dauto%2Cw%3D1920%2Cfit%3Dcrop/mjEvjgj1znhX9pzX/team-business-people-stacking-hands-YBgrVvrjyLuk9vJl.jpg",
-        img2: "https://static.wixstatic.com/media/558b44_9de20390b98748be88debc21a98dc451~mv2.jpg/v1/fill/w_780%2Ch_439%2Cal_c%2Clg_1%2Cq_80/558b44_9de20390b98748be88debc21a98dc451~mv2.jpg"
-      },
+  "id": 8,
+  "title": "Quan hệ kinh tế - xã hội phải phù hợp với trình độ của lực lượng sản xuất",
+  "answer": "QUAN HỆ SẢN XUẤT",
+  "hint1": "Liên quan đến cách con người tổ chức các quan hệ trong sản xuất.",
+  "hint2": "Hai từ, bắt đầu bằng Q.",
+  "explanation": "Quan hệ sản xuất phải phù hợp với trình độ phát triển của lực lượng sản xuất; khi phù hợp sẽ thúc đẩy lực lượng sản xuất.",
+  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22220%22%20r%3D%2245%22%20fill%3D%22%23d8a07a%22%2F%3E%3Cpath%20d%3D%22M250%20390c0-90%2038-125%2070-125s70%2035%2070%20125%22%20fill%3D%22%23a92322%22%2F%3E%3Ccircle%20cx%3D%22580%22%20cy%3D%22220%22%20r%3D%2245%22%20fill%3D%22%23c98f6a%22%2F%3E%3Cpath%20d%3D%22M510%20390c0-90%2038-125%2070-125s70%2035%2070%20125%22%20fill%3D%22%2317392b%22%2F%3E%3Cpath%20d%3D%22M390%20285h120%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22285%22%20r%3D%2222%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
+  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22200%22%20y%3D%22210%22%20width%3D%22500%22%20height%3D%22230%22%20rx%3D%2218%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M250%20260h400M250%20325h400M250%20390h400%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22325%22%20cy%3D%22295%22%20r%3D%2218%22%20fill%3D%22%23f8f3e6%22%2F%3E%3Ccircle%20cx%3D%22575%22%20cy%3D%22360%22%20r%3D%2218%22%20fill%3D%22%23f8f3e6%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
+},
       {
-        id: 9,
-        title: "Phương thức vận động quần chúng để xây dựng đại đoàn kết",
-        answer: "DÂN VẬN",
-        hint: "Tuyên truyền, giáo dục, hướng dẫn và vận động quần chúng. Chữ cái đầu: D",
-        explanation: "<strong>Dân vận</strong> là công tác vận động quần chúng. Cần tuyên truyền, giáo dục, hướng dẫn và giúp nhân dân hiểu rõ quyền lợi, trách nhiệm, nghĩa vụ để tích cực, tự giác tham gia cách mạng.",
-        img1: "https://congan.nghean.gov.vn/dataimages/202404/original/images1943955_CC__1_.jpg",
-        img2: "https://static.mattran.org.vn/zoom/540/uploaded/buidoanhung/2025_05_20/20_5_dienbien2025-05-20_ofni.jpg"
-      },
+  "id": 9,
+  "title": "Một đặc trưng kinh tế cơ bản của chủ nghĩa xã hội đối với tư liệu sản xuất chủ yếu",
+  "answer": "CÔNG HỮU",
+  "hint1": "Nhiều người cùng làm chủ thay vì một cá nhân sở hữu.",
+  "hint2": "Một từ, bắt đầu bằng C.",
+  "explanation": "Giáo trình nêu quan hệ sản xuất của CNXH dựa trên chế độ công hữu về tư liệu sản xuất chủ yếu.",
+  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M230%20300l90-90%2090%2090v130H230z%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M295%20430v-70h50v70M240%20300h160%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M430%20330c35-65%2085-65%20120%200%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%2225%22%2F%3E%3Ccircle%20cx%3D%22490%22%20cy%3D%22335%22%20r%3D%2225%22%20fill%3D%22%23d7ad56%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
+  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M180%20380c70-115%20150-115%20225%200%2075-115%20155-115%20225%200%22%20fill%3D%22none%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M300%20280l55%2055M600%20280l-55%2055%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2225%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22290%22%20r%3D%2242%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2210%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
+},
       {
-        id: 10,
-        title: "Để tập hợp quần chúng theo từng đối tượng, cần thành lập gì?",
-        answer: "ĐOÀN THỂ",
-        hint: "Ví dụ: Công đoàn, Hội Nông dân, Đoàn Thanh niên, Hội Phụ nữ... Chữ cái đầu: Đ",
-        explanation: "Theo Hồ Chí Minh, cần thành lập các <strong>đoàn thể, tổ chức quần chúng</strong> phù hợp với từng đối tượng để tập hợp, giáo dục, rèn luyện và phát huy vai trò của quần chúng.",
-        img1: "https://phunuvietnam.mediacdn.vn/179072216278405120/2025/11/21/img6432-2-17637267627691653559581.jpg",
-        img2: "https://hochiminh.dms.gov.vn/documents/26340/71218699/tchc-1.jpg/4515aa13-727d-4246-87be-06f562394063"
-      }
+  "id": 10,
+  "title": "Khái niệm quan trọng giải thích con đường đi lên CNXH của Việt Nam",
+  "answer": "BỎ QUA CHẾ ĐỘ TƯ BẢN CHỦ NGHĨA",
+  "hint1": "Không có nghĩa là bỏ qua mọi thành tựu của nhân loại.",
+  "hint2": "Cụm đầu tiên là “BỎ QUA”.",
+  "explanation": "Bỏ qua chế độ tư bản chủ nghĩa là không xác lập vị trí thống trị của quan hệ sản xuất và kiến trúc thượng tầng tư bản chủ nghĩa, nhưng vẫn tiếp thu các thành tựu của nhân loại.",
+  "img1": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22450%22%20cy%3D%22305%22%20r%3D%22120%22%20fill%3D%22%23f8f3e6%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2216%22%2F%3E%3Cpath%20d%3D%22M390%20305h120%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M460%20250l65%2055-65%2055%22%20fill%3D%22none%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E",
+  "img2": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1ead7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22600%22%20rx%3D%2242%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22856%22%20height%3D%22556%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23d7ad56%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22450%22%20cy%3D%22305%22%20r%3D%2282%22%20fill%3D%22%23d7ad56%22%20stroke%3D%22%2317392b%22%20stroke-width%3D%2212%22%2F%3E%3Crect%20x%3D%22390%22%20y%3D%22210%22%20width%3D%22120%22%20height%3D%2238%22%20rx%3D%2212%22%20fill%3D%22%2317392b%22%2F%3E%3Cpath%20d%3D%22M410%20260q40%2035%2080%200M360%20355q90%2070%20180%200%22%20fill%3D%22none%22%20stroke%3D%22%23a92322%22%20stroke-width%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22405%22%20cy%3D%22315%22%20r%3D%2213%22%20fill%3D%22%2317392b%22%2F%3E%3Ccircle%20cx%3D%22495%22%20cy%3D%22315%22%20r%3D%2213%22%20fill%3D%22%2317392b%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"
+}
     ];
 
-    let gameData = JSON.parse(localStorage.getItem('hcm202_game_data_v3')) || rawQuestions;
+    let gameData = JSON.parse(localStorage.getItem('ch3_cnxh_game_data_v2')) || rawQuestions;
 
     // Helper: Tạo chuỗi ký tự ẩn _
     function generateBlanksHTML(answer) {
@@ -504,7 +531,7 @@
       const nextButton = document.getElementById('next-button');
 
       let current = 0;
-      let seconds = 20;
+      let seconds = 30;
       let timer = null;
       let autoHintTriggered = false;
       let isHintOpen = false;
@@ -531,7 +558,7 @@
               </div>
               <div class="timer-box flex items-center gap-1 rounded-lg bg-[#17392b] px-2.5 py-1 text-white shadow-sm">
                 <i data-lucide="timer" class="h-3 w-3 text-[#fbe2a0] animate-pulse"></i>
-                <span class="timer-display font-mono-code text-lg font-black text-[#fbe2a0]">20</span>
+                <span class="timer-display font-mono-code text-lg font-black text-[#fbe2a0]">30</span>
               </div>
             </div>
 
@@ -561,10 +588,16 @@
               ${blanksHtml}
             </div>
 
-            <!-- Hint Box -->
-            <div class="hint-box mt-2 items-start gap-2 rounded-lg bg-[#edf4ec] border border-[#254b39]/30 px-3 py-2 text-sm font-semibold text-[#17392b]">
-              <i data-lucide="lightbulb" class="h-4 w-4 text-[#d7ad56] shrink-0 mt-0.5"></i>
-              <span class="leading-tight">${q.hint}</span>
+            <!-- Hint Boxes -->
+            <div class="hint-stack mt-2">
+              <div class="hint-box hint-1 items-start gap-2 bg-[#edf4ec] border border-[#254b39]/30 text-sm font-semibold text-[#17392b]">
+                <i data-lucide="lightbulb" class="h-4 w-4 text-[#d7ad56] shrink-0 mt-0.5"></i>
+                <span class="leading-tight"><strong>Gợi ý 1:</strong> ${q.hint1 || ''}</span>
+              </div>
+              <div class="hint-box hint-2 items-start gap-2 bg-[#fff5dc] border border-[#d7ad56]/50 text-sm font-semibold text-[#17392b]">
+                <i data-lucide="key-round" class="h-4 w-4 text-[#a92322] shrink-0 mt-0.5"></i>
+                <span class="leading-tight"><strong>Gợi ý 2:</strong> ${q.hint2 || ''}</span>
+              </div>
             </div>
 
             <!-- Answer Area -->
@@ -600,10 +633,9 @@
         const display = panels[current].querySelector('.timer-display');
         if (display) display.textContent = seconds < 10 ? `0${seconds}` : seconds;
 
-        // Auto hint at 10s
-        if (seconds === 10 && !autoHintTriggered && !isAnswerOpen) {
-          autoHintTriggered = true; setHintState(true);
-        }
+        // Hint 1 at 20s remaining (10s elapsed), Hint 2 at 10s remaining (20s elapsed)
+        if (seconds === 20 && !isHintOpen && !isAnswerOpen) setHintState(1);
+        if (seconds === 10 && isHintOpen < 2 && !isAnswerOpen) setHintState(2);
 
         // Tick sound last 5s
         if (seconds > 0 && seconds <= 5 && !isAnswerOpen) playSound('tick');
@@ -618,18 +650,24 @@
 
       function startTimer() {
         clearInterval(timer);
-        seconds = 20;
+        seconds = 30;
         autoHintTriggered = false;
+        isHintOpen = 0;
         tick();
         timer = setInterval(tick, 1000);
       }
 
-      function setHintState(open) {
+      function setHintState(level) {
         if(!panels[current]) return;
-        isHintOpen = open;
-        const hintBox = panels[current].querySelector('.hint-box');
-        if (isHintOpen) hintBox.classList.add('show');
-        else hintBox.classList.remove('show');
+        isHintOpen = level;
+        const h1 = panels[current].querySelector('.hint-1');
+        const h2 = panels[current].querySelector('.hint-2');
+        if (level >= 1) h1.classList.add('show'); else h1.classList.remove('show');
+        if (level >= 2) h2.classList.add('show'); else h2.classList.remove('show');
+        const text = document.getElementById('hint-btn-text');
+        if (level === 0) text.textContent = 'Gợi Ý';
+        else if (level === 1) text.textContent = 'Gợi Ý 1';
+        else text.textContent = 'Gợi Ý 2';
       }
 
       function setAnswerState(open) {
@@ -663,12 +701,12 @@
         progress.textContent = `${current + 1} / ${gameData.length}`;
         
         answerButton.classList.remove('btn-attention');
-        setHintState(false);
+        setHintState(0);
         setAnswerState(false);
         startTimer();
       }
 
-      hintButton.addEventListener('click', () => setHintState(!isHintOpen));
+      hintButton.addEventListener('click', () => setHintState(isHintOpen >= 2 ? 0 : isHintOpen + 1));
       answerButton.addEventListener('click', () => setAnswerState(!isAnswerOpen));
 
       prevButton.addEventListener('click', () => {
@@ -690,7 +728,7 @@
       let editingId = null;
 
       function saveToLocal() {
-        localStorage.setItem('hcm202_game_data_v3', JSON.stringify(gameData));
+        localStorage.setItem('ch3_cnxh_game_data_v2', JSON.stringify(gameData));
       }
 
       function renderAdminList() {
@@ -716,7 +754,8 @@
           document.getElementById('edit-id').value = q.id;
           document.getElementById('edit-title').value = q.title;
           document.getElementById('edit-answer').value = q.answer;
-          document.getElementById('edit-hint').value = q.hint;
+          document.getElementById('edit-hint1').value = q.hint1 || '';
+          document.getElementById('edit-hint2').value = q.hint2 || '';
           document.getElementById('edit-explanation').value = q.explanation;
           document.getElementById('edit-img1').value = q.img1;
           document.getElementById('edit-img2').value = q.img2;
@@ -739,7 +778,7 @@
       document.getElementById('admin-add-new').addEventListener('click', () => {
           const newId = Date.now();
           const newQ = {
-              id: newId, title: "Câu hỏi mới", answer: "DAP AN", hint: "Gợi ý...", explanation: "Giải thích...",
+              id: newId, title: "Câu hỏi mới", answer: "DAP AN", hint1: "Gợi ý 1...", hint2: "Gợi ý 2...", explanation: "Giải thích...",
               img1: "https://placehold.co/600x400/eee/999?text=Anh+1", img2: "https://placehold.co/600x400/eee/999?text=Anh+2"
           };
           gameData.push(newQ);
@@ -753,7 +792,8 @@
           if(index > -1) {
               gameData[index].title = document.getElementById('edit-title').value;
               gameData[index].answer = document.getElementById('edit-answer').value.toUpperCase();
-              gameData[index].hint = document.getElementById('edit-hint').value;
+              gameData[index].hint1 = document.getElementById('edit-hint1').value;
+              gameData[index].hint2 = document.getElementById('edit-hint2').value;
               gameData[index].explanation = document.getElementById('edit-explanation').value;
               gameData[index].img1 = document.getElementById('edit-img1').value;
               gameData[index].img2 = document.getElementById('edit-img2').value;
